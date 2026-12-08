@@ -1,22 +1,22 @@
-# 🎓 PWr & Wrocław Erasmus RAG Assistant — NLP Project
+# PWr & Wrocław Erasmus RAG Assistant — NLP Project
 
-Este proyecto consiste en el desarrollo de un sistema **RAG (Retrieval-Augmented Generation)** para la asignatura de **Natural Language Processing (NLP)**. El objetivo es construir un asistente conversacional capaz de responder con precisión a las dudas administrativas, académicas, de transporte y de vida cotidiana de los estudiantes internacionales y de intercambio (Erasmus+) en la **Universidad Politécnica de Breslavia (Politechnika Wrocławska - PWr / Wrocław Tech)**, ampliado con información general de la **Universidad de Breslavia (Uniwersytet Wrocławski - UWr)** y del **Ayuntamiento de Breslavia (Wrocław)**.
+This project builds a **RAG (Retrieval-Augmented Generation)** system for the **Natural Language Processing (NLP)** course. The goal is a conversational assistant that answers administrative, academic, transport, and everyday-life questions from international and exchange (Erasmus+) students at **Wrocław University of Science and Technology (Politechnika Wrocławska — PWr / Wrocław Tech)**, with additional coverage of the **University of Wrocław (Uniwersytet Wrocławski — UWr)** and the **City of Wrocław**.
 
-Además de responder en lenguaje natural, el sistema está diseñado para **proporcionar enlaces directos de descarga** a documentos oficiales, presentaciones, normativas (PDF) y correos de contacto extraídos de las capas de anotaciones de los documentos de la universidad.
-
----
-
-## 🎯 Objetivos del Sistema
-
-1. **Cobertura del Benchmark de 50 Preguntas:** Responder de forma precisa a las 50 preguntas de evaluación divididas en 5 categorías temáticas.
-2. **Preservación y Entrega de Enlaces Directos:** Extraer las URLs ocultas dentro de tablas y documentos PDF (capa `/Annots` -> `/URI`) para que el chatbot entregue en el chat el vínculo directo al archivo descargable (`File`, `Presentation`, `Link`) junto con la explicación.
-3. **Procesamiento Multilingüe (Polaco $\rightarrow$ Inglés):** Integrar fuentes que solo existen en polaco (como el registro oficial de clubes estudiantiles *Koła Naukowe* o normativas municipales de transporte/reciclaje) traduciéndolas o indexándolas de forma cruzada para responder siempre en inglés.
+Besides answering in natural language, the system is designed to **return direct download links** to official documents, presentations, regulations (PDF), and contact emails extracted from the annotation layers of university documents.
 
 ---
 
-## 📋 Benchmark de Evaluación (Las 50 Preguntas)
+## System Goals
 
-El sistema se evalúa frente al documento oficial de preguntas del proyecto (`Possible Questions.Project.pdf`), estructurado en 5 categorías:
+1. **Coverage of the 50-question benchmark:** Answer accurately the 50 evaluation questions across 5 thematic categories.
+2. **Preserve and deliver direct links:** Extract hidden URLs inside tables and PDF documents (`/Annots` → `/URI`) so the chatbot returns the clickable download link (`File`, `Presentation`, `Link`) together with the explanation.
+3. **Multilingual processing (Polish → English):** Integrate sources that exist only in Polish (e.g. the official student-club registry *Koła Naukowe*, or municipal transport/recycling rules) by translating or cross-indexing them so answers are always in English.
+
+---
+
+## Evaluation Benchmark (50 Questions)
+
+The system is evaluated against the official project question list (`Possible Questions.Project.pdf`), structured in 5 categories:
 
 ### Category 1: University administration and student documentation
 1. How do I obtain my student ID card at Wrocław University of Science and Technology?
@@ -82,245 +82,253 @@ El sistema se evalúa frente al documento oficial de preguntas del proyecto (`Po
 
 ---
 
-## 🗂️ Fuentes de Datos y Corpus del RAG
+## Data Sources and RAG Corpus
 
-### 1. Enlaces Base Proporcionados por el Profesor y sus Subárboles
-* **Gobierno Estudiantil (Student Union - Samorząd Studencki PWr):**
-  * Raíz: `https://samorzad.pwr.edu.pl/en/`
-  * Derechos antes de exámenes: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/know-your-rights-before-the-exam-session`
-  * Guía de sesión de exámenes: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/tame-the-exam-session`
-  * Normativa explicada (*Tame the paragraph*): `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/tame-the-paragraph`
-  * Reglamentos: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/regulations`
-  * Residencias de PWr: `https://samorzad.pwr.edu.pl/en/for-student/pwrs-dormitories`
-  * Eventos: `https://samorzad.pwr.edu.pl/en/events`
-* **Iniciativas y Organizaciones Estudiantiles (en polaco - requiere traducción en preprocesamiento):**
-  * Raíz: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich`
-  * Clubes científicos (*Koła naukowe*): `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/kola-naukowe`
-  * Organizaciones estudiantiles: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/organizacje-studenckie`
-  * Agendas de cultura: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/agendy-kultury`
-* **Centro de Relaciones Internacionales (CRM PWr - Welcome Days & Erasmus Incoming):**
-  * Tabla principal (*Students ABC*): `https://crm.pwr.edu.pl/en/international-students/welcome-days/important-information`
-  * Primeros días y llegada: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/pre-arrival-first-days`
-  * Durante la movilidad: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/during-the-mobility`
-  * Oficinas de Decanato (*Dean's Offices*): `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/deans-offices`
-  * Coordinadores de Facultad: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/faculty-departmental-coordinators`
-  * Calendario académico y festivos: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/academic-calendar`
-  * Normativa de estudios, ECTS y notas: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/study-regulations`
-  * Alojamiento (residencias y privado): `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/accomodation`
-  * Salud y seguro médico: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/health-care-insurance-information`
-  * Información práctica (bancos, dinero, legalización de estancia): `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/practical-information`
-  * Deportes (PE) e idiomas: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/courses-in-english/physical-education-pe-sport`
+### 1. Base links provided by the lecturer and their subtrees
+* **Student Union (Samorząd Studencki PWr):**
+  * Root: `https://samorzad.pwr.edu.pl/en/`
+  * Rights before exams: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/know-your-rights-before-the-exam-session`
+  * Exam-session guide: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/tame-the-exam-session`
+  * Regulations explained (*Tame the paragraph*): `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/tame-the-paragraph`
+  * Regulations: `https://samorzad.pwr.edu.pl/en/for-student/didactics-and-quality-of-education/regulations`
+  * PWr dormitories: `https://samorzad.pwr.edu.pl/en/for-student/pwrs-dormitories`
+  * Events: `https://samorzad.pwr.edu.pl/en/events`
+* **Student initiatives and organisations (Polish — needs preprocessing translation):**
+  * Root: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich`
+  * Scientific clubs (*Koła naukowe*): `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/kola-naukowe`
+  * Student organisations: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/organizacje-studenckie`
+  * Cultural agendas: `https://dwas.pwr.edu.pl/organizacje-studenckie/wykaz-uczelnianych-organizacji-studenckich/agendy-kultury`
+* **International Relations Center (CRM PWr — Welcome Days & Erasmus Incoming):**
+  * Main table (*Students ABC*): `https://crm.pwr.edu.pl/en/international-students/welcome-days/important-information`
+  * Pre-arrival and first days: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/pre-arrival-first-days`
+  * During the mobility: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/during-the-mobility`
+  * Dean's offices: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/deans-offices`
+  * Faculty / departmental coordinators: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/faculty-departmental-coordinators`
+  * Academic calendar and holidays: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/academic-calendar`
+  * Study regulations, ECTS and grades: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/study-regulations`
+  * Accommodation (dorms and private): `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/accomodation`
+  * Health care and insurance: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/health-care-insurance-information`
+  * Practical information (banks, money, residence legalisation): `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/practical-information`
+  * Sports (PE) and languages: `https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming/courses-in-english/physical-education-pe-sport`
 
 ---
 
-### 2. Archivos Descargables y Enlaces Extraídos de `Important Information.pdf`
-A partir del análisis de la capa `/Annots` del documento `Important Information _ Center for National and International Relations.pdf`, se extrajeron los siguientes recursos directos:
+### 2. Downloadable files and links extracted from `Important Information.pdf`
+From the `/Annots` layer of `Important Information _ Center for National and International Relations.pdf`, the following direct resources were extracted:
 
-#### 📄 Documentos PDF Directos (Descargables)
-1. **Presentación General de la Universidad (Contactos e iniciativas):**
+#### Direct PDF documents (downloadable)
+1. **General university presentation (contacts and initiatives):**
    `https://crm.pwr.edu.pl/d/YGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUtAfnlaVB8/ewa_aktualizacja_info_10-26.pdf`
-2. **Unite! European University Alliance (Presentación):**
+2. **Unite! European University Alliance (presentation):**
    `https://crm.pwr.edu.pl/d/uGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpHfnhZXR8/uniteok.pdf`
-3. **Biblioteca Universitaria (Cómo usar la biblioteca):**
+3. **University library (how to use the library):**
    `https://crm.pwr.edu.pl/d/zGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUtAfH1bXB8/biblioteka.pdf`
-4. **Sindicato de Estudiantes (Student's Union):**
+4. **Student's Union:**
    `https://crm.pwr.edu.pl/d/JGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpHfnxaWR8/su.pdf`
 5. **Erasmus Student Network (ESN Wrocław Tech):**
    `https://crm.pwr.edu.pl/d/RGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUtAfH1bWh8/6_esn_wroclaw_tech.pdf`
-6. **Beca del Rector (Rector's Scholarship - Reglas de asignación):**
+6. **Rector's Scholarship (allocation rules):**
    `https://crm.pwr.edu.pl/d/mGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpAf3RcXx8/informacje_o_stypendium_rektora.pdf`
-7. **Residencias Universitarias (Dormitories - Check-in, normas y FAQs):**
+7. **University dormitories (check-in, rules and FAQs):**
    `https://crm.pwr.edu.pl/d/4GBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUtAfH1aXR8/akademiki.pdf`
-8. **Cómo abrir una cuenta bancaria en Polonia (Instrucciones paso a paso):**
+8. **How to open a bank account in Poland (step-by-step):**
    `https://crm.pwr.edu.pl/d/sGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpAcH5VWx8/bank_account.pdf`
-9. **Residencias Privadas en Wrocław (Precios e información práctica):**
+9. **Private dormitories in Wrocław (prices and practical information):**
    `https://crm.pwr.edu.pl/d/kGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpHe3hbWR8/privdorms.pdf`
-10. **Registro, número PESEL y legalización de estancia:**
+10. **Registration, PESEL number and residence legalisation:**
     `https://crm.pwr.edu.pl/d/eGBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpHe35cXx8/pesel_number_and_residence_registration.pdf`
-11. **WroMigrant (Punto municipal de información para migrantes):**
+11. **WroMigrant (municipal information point for migrants):**
     `https://crm.pwr.edu.pl/d/8GBUKOTtQKxVvB1h6GDxYBxZIQX96QU8OS39DVAhVVm8QRQxpXhsJFXkSGQcBBxNZBUpHfnlaXx8/wromigrant_in_english_for_pwr_2025pdf_compressed.pdf`
 
-#### 🌐 Portales y Enlaces Directos de la Tabla `Important Information`
-* **Formación obligatoria de Seguridad y Salud (OHS training):** `https://eportal.pwr.edu.pl/?lang=en`
-* **Tour Virtual y Mapa del Campus:** `https://crm.pwr.edu.pl/en/home/virtual-tour` y `https://pwr.edu.pl/en/university/about-us/campus-map`
-* **Centro de Apoyo Psicológico:** `https://dzd.pwr.edu.pl/en/help-and-support/psychological-counseling` (`m.kur@tnm.org.pl`)
-* **Departamento de Accesibilidad y Discapacidad (DZD):** `https://dzd.pwr.edu.pl/en` y `https://dzd.pwr.edu.pl/en/accessibility-leaders/about-accessibility-leaders`
-* **Oficina de Prácticas y Empleo (Career Office):** `https://biurokarier.pwr.edu.pl/en/` (`BiuroKarier@pwr.edu.pl`)
-* **Correos clave de administración:**
-  * Erasmus / Intercambios: `erasmus@pwr.edu.pl`
-  * Biblioteca: `biblioteka@pwr.edu.pl`
-  * Sindicato de Estudiantes: `samorzad@pwr.edu.pl`
+#### Portals and direct links from the `Important Information` table
+* **Mandatory OHS training:** `https://eportal.pwr.edu.pl/?lang=en`
+* **Virtual tour and campus map:** `https://crm.pwr.edu.pl/en/home/virtual-tour` and `https://pwr.edu.pl/en/university/about-us/campus-map`
+* **Psychological counselling center:** `https://dzd.pwr.edu.pl/en/help-and-support/psychological-counseling` (`m.kur@tnm.org.pl`)
+* **Accessibility and Disability Department (DZD):** `https://dzd.pwr.edu.pl/en` and `https://dzd.pwr.edu.pl/en/accessibility-leaders/about-accessibility-leaders`
+* **Career Office:** `https://biurokarier.pwr.edu.pl/en/` (`BiuroKarier@pwr.edu.pl`)
+* **Key administration emails:**
+  * Erasmus / exchanges: `erasmus@pwr.edu.pl`
+  * Library: `biblioteka@pwr.edu.pl`
+  * Student Union: `samorzad@pwr.edu.pl`
   * ESN PWr: `president.pwr@esn.pl`
-  * Residencias: `dds@pwr.edu.pl`
-  * Apoyo a estudiantes internacionales (PESEL / estancia): `studentsupport@pwr.edu.pl`
+  * Dormitories: `dds@pwr.edu.pl`
+  * International student support (PESEL / residence): `studentsupport@pwr.edu.pl`
   * WroMigrant: `wromigrant@wcrs.wroclaw.pl`
 
 ---
 
-### 3. Documentación Oficial Adicional de PWr, UWr y Ciudad de Wrocław
-* **Normativa y Administración PWr:**
-  * Reglamento Oficial de Estudios (PDF): `https://pwr.edu.pl/en/students/study-regulations`
-  * Calendario Académico Oficial: `https://pwr.edu.pl/en/students/academic-calendar`
-  * Tasas académicas y pago de carné de estudiante ELS (22 PLN emisión / 33 PLN duplicado por pérdida): `https://wefim.pwr.edu.pl/en/students/studia-1-i-2-stopnia/oplaty`
-  * Portal USOSweb (horarios, matrícula, certificados, cambio de datos): `https://web.usos.pwr.edu.pl/`
-  * Soporte TI y contraseñas (DUI): `https://di.pwr.edu.pl/`
-  * Biblioteca PWr: `https://biblioteka.pwr.edu.pl/en/`
-  * Becas y Ayudas (DPS): `https://dps.pwr.edu.pl/`
-* **Universidad de Breslavia (UWr) - Guía de Supervivencia en Inglés:**
-  * Información útil para estudiantes internacionales (transporte, líneas nocturnas 240-259, alquileres, médicos, pérdida de documentos): `https://international.uni.wroc.pl/en/admission-full-degree-studies/useful-information-full-degree-students`
-* **Transporte Público, Reciclaje y Emergencias en Wrocław:**
-  * Descuentos estudiantiles MPK (50 %), abonos semestrales y bicicleta municipal WRM: `https://www.wroclaw.pl/dla-mieszkanca/rok-akademicki-2025-2026-znizki-dla-studentow-mpk`
-  * Tarifas UrbanCard: `https://www.urbancard.pl/en`
-  * Rutas y horarios en tiempo real: `https://jakdojade.pl/wroclaw` y `https://www.wroclaw.pl/rozklady-jazdy`
-  * Oficina de Objetos Perdidos MPK: `https://www.wroclaw.pl/en/lost-and-found-office`
-  * Teléfonos de Emergencia en Polonia (112, 999, 998, 997, 986): `https://www.wroclaw.pl/en/most-important-emergency-numbers-in-wroclaw`
-  * Normas de reciclaje y separación de residuos (Ekosystem - 5 contenedores): `https://ekosystem.wroc.pl/segregacja-odpadow/jak-segregowac/`
+### 3. Additional official documentation from PWr, UWr and the City of Wrocław
+* **PWr regulations and administration:**
+  * Official Study Regulations (PDF): `https://pwr.edu.pl/en/students/study-regulations`
+  * Official academic calendar: `https://pwr.edu.pl/en/students/academic-calendar`
+  * Academic fees and ELS student ID payment (22 PLN issue / 33 PLN duplicate if lost): `https://wefim.pwr.edu.pl/en/students/studia-1-i-2-stopnia/oplaty`
+  * USOSweb portal (timetables, registration, certificates, personal data): `https://web.usos.pwr.edu.pl/`
+  * IT support and passwords (DUI): `https://di.pwr.edu.pl/`
+  * PWr Library: `https://biblioteka.pwr.edu.pl/en/`
+  * Scholarships and aid (DPS): `https://dps.pwr.edu.pl/`
+* **University of Wrocław (UWr) — English survival guide:**
+  * Useful information for international students (transport, night lines 240–259, rentals, doctors, lost documents): `https://international.uni.wroc.pl/en/admission-full-degree-studies/useful-information-full-degree-students`
+* **Public transport, recycling and emergencies in Wrocław:**
+  * MPK student discounts (50%), semester passes and municipal bike WRM: `https://www.wroclaw.pl/dla-mieszkanca/rok-akademicki-2025-2026-znizki-dla-studentow-mpk`
+  * UrbanCard fares: `https://www.urbancard.pl/en`
+  * Live routes and timetables: `https://jakdojade.pl/wroclaw` and `https://www.wroclaw.pl/rozklady-jazdy`
+  * MPK Lost-and-Found Office: `https://www.wroclaw.pl/en/lost-and-found-office`
+  * Emergency numbers in Poland (112, 999, 998, 997, 986): `https://www.wroclaw.pl/en/most-important-emergency-numbers-in-wroclaw`
+  * Waste sorting and recycling rules (Ekosystem — 5 bins): `https://ekosystem.wroc.pl/segregacja-odpadow/jak-segregowac/`
 
 ---
 
-## ⚙️ Arquitectura Técnica y Pipeline de Datos
+## Technical Architecture and Data Pipeline
 
-### 1. Extracción de Hipervínculos Ocultos y Descarga (`Script/pwr_rag_extractor_and_downloader.py`)
-Los documentos PDF tipo tabla (como `Important Information.pdf`) muestran palabras genéricas como `"File"`, `"Presentation"` o `"Link"`, guardando la URL real en la capa de anotaciones (`/Annots` $\rightarrow$ `/A` $\rightarrow$ `/URI`).
+### 1. Hidden hyperlink extraction and download (`Script/pwr_rag_extractor_and_downloader.py`)
+Table-like PDF documents (such as `Important Information.pdf`) show generic words like `"File"`, `"Presentation"` or `"Link"`, while the real URL lives in the annotation layer (`/Annots` → `/A` → `/URI`).
 
-El script recorre **todos** los PDFs de `Documents/` y realiza tres pasos automáticos:
+The script walks **all** PDFs in `Documents/` and performs three automatic steps:
 
-1. **Inspección de Coordenadas y Anotaciones (`extract_links_and_text_from_pdf`):** Extrae cada URI y la asocia con el texto de su misma fila comparando la coordenada vertical ($Y$) con una tolerancia de $\pm 22\text{ pt}$ (más un respaldo a la línea más cercana dentro de $80\text{ pt}$). La posición del texto se calcula con la **matriz compuesta** $cm \times tm$, no solo con `tm`: estos PDFs provienen de impresión web y su texto vive dentro de XObjects con traslación propia, por lo que usar `tm[5]` a secas dejaba sin contexto a la mitad de los enlaces.
-2. **Descarga Selectiva (`download_pdf_resources`):** Solo descarga lo que **realmente es un PDF**, confirmado por la cabecera `Content-Type: application/pdf` o por la firma `%PDF-` del propio fichero. Los enlaces `/d/` de los portales de PWr no tienen extensión visible y muchos resultan ser `.docx` o `.xlsx`: esos **no se descargan** y se conservan únicamente como enlace directo. Los enlaces agrupan sus duplicados por URL y las descargas se cachean por hash, así que volver a ejecutar el script no repite el trabajo.
-3. **Generación de Fichas de Recurso (`build_rag_chunks_with_links`):** Exporta un chunk breve por URL única con el campo `Direct Link / Download URL` en el texto y en `metadata`. El texto completo de los PDFs descargados **no** se incrusta aquí: se guarda en `extracted_text/` y lo trocea el chunker (ver sección 3), porque un PDF entero en un solo chunk llegaba a 20.733 caracteres, muy por encima de la ventana de un modelo de embeddings, y arrollaba al resto en la recuperación.
+1. **Coordinate and annotation inspection (`extract_links_and_text_from_pdf`):** Extracts each URI and pairs it with the text on the same row by comparing the vertical coordinate ($Y$) with a tolerance of $\pm 22\text{ pt}$ (plus a fallback to the nearest line within $80\text{ pt}$). Text position is computed with the **composed matrix** $cm \times tm$, not `tm` alone: these PDFs come from web printing and text lives inside XObjects with their own translation, so using bare `tm[5]` left about half of the links without context.
+2. **Selective download (`download_pdf_resources`):** Downloads only what is **really a PDF**, confirmed by `Content-Type: application/pdf` or the `%PDF-` file signature. PWr portal `/d/` links often have no visible extension and many turn out to be `.docx` or `.xlsx`: those are **not downloaded** and are kept only as direct links. Duplicates are grouped by URL and downloads are cached by hash, so re-running the script does not repeat work.
+3. **Resource card generation (`build_rag_chunks_with_links`):** Exports a short chunk per unique URL with `Direct Link / Download URL` in the text and in `metadata`. Full text of downloaded PDFs is **not** embedded here: it is stored in `extracted_text/` and chunked by the chunker (see section 3), because a whole PDF in one chunk reached 20,733 characters, far above a typical embedding-model window, and overwhelmed retrieval.
 
-Tipos de recurso en `metadata.resource_type`: `pdf_file` (descargado, con texto indexado), `webpage`, `email`, `video`, `phone` y `unresolved_link` (enlace roto: 404/403, no debe ofrecerse como descarga).
+`metadata.resource_type` values: `pdf_file` (downloaded, with indexed text), `webpage`, `email`, `video`, `phone`, and `unresolved_link` (broken link: 404/403; must not be offered as a download).
 
-### 2. Normalización Lingüística al Inglés (`Script/translate_to_english.py`)
-**Todo el texto que se indexa está en inglés**, requisito del objetivo 3. El corpus original es multilingüe: 17 de los 36 PDFs anidados son reglamentos de tasas en polaco (*zarządzenie wewnętrzne*), 3 PDFs fuente están en polaco y 2 se guardaron en español por error de idioma de la web.
+### 2. Linguistic normalization to English (`Script/translate_to_english.py`)
+**All indexed text is in English**, as required by goal 3. The original corpus is multilingual: 17 of the 36 nested PDFs are Polish fee regulations (*zarządzenie wewnętrzne*), 3 source PDFs are Polish, and 2 were saved in Spanish due to a website language error.
 
-La traducción usa **Argos Translate** con modelos neuronales locales `pl→en` y `es→en`: sin API key, sin internet en ejecución y reproducible. Puntos clave de la implementación:
+Translation uses **Argos Translate** with local neural models `pl→en` and `es→en`: no API key, no internet at runtime, and reproducible. Implementation highlights:
 
-* **Detección por documento y por `topic`** con `langdetect` (semilla fija para que el resultado sea estable entre ejecuciones).
-* **Protección de URLs y correos:** se enmascaran con marcadores antes de traducir y se restauran después, para que el modelo no altere los enlaces de descarga, que son el núcleo del proyecto.
-* **La estructura nunca pasa por el traductor.** El modelo `es→en` convierte la barra vertical `|` en el número **124**, su código de carácter, y con marcadores repetidos llega a **truncar la frase entera** y devolver solo las primeras palabras. Se probaron seis marcadores alternativos y ninguno sobrevive. Por eso las celdas de tabla y los fragmentos de las filas de contexto (`row_context`, unidos por `|`) se traducen **uno a uno** y el separador se vuelve a poner después: si la estructura no entra en el modelo, no se corrompe. Esto corrigió artefactos tipo `p.124` que ya estaban en los datos.
-* **Salvaguarda contra el truncado:** si una traducción queda por debajo del 40% de la longitud del original, se asume colapso del modelo y se conserva el texto original.
-* **Doble umbral de confianza:** los `topic` son fragmentos de fila llenos de URLs (`"Website: | ... | Facebook: | ..."`) donde `langdetect` falla y marca como polaco o español texto que es inglés. Por encima de `0.80` de confianza se traduce directamente; entre `0.40` y `0.80` solo se traduce si hay **señal léxica** real del idioma (diacríticos exclusivos del polaco `ąćęłńśźż`, o al menos dos palabras función españolas). Esto evita destrozar filas en inglés como *"Time residence permit"*, que se detectaba como español con 0.44.
-* **Caché en disco por hash** en `rag_dataset/translations_cache/`: la primera pasada traduce ~212.000 caracteres (unos 50 minutos de CPU) y las siguientes reutilizan el resultado.
+* **Detection per document and per `topic`** with `langdetect` (fixed seed for stable results across runs).
+* **URL and email protection:** masked with placeholders before translation and restored afterwards, so the model does not alter download links, which are central to the project.
+* **Structure never enters the translator.** The `es→en` model turns the vertical bar `|` into the number **124** (its character code) and, with repeated markers, can **truncate the whole sentence** to the first words. Six alternative markers were tried; none survive. Therefore table cells and context-row fragments (`row_context`, joined by `|`) are translated **one by one** and the separator is reattached afterwards: if structure never enters the model, it cannot be corrupted. This fixed `p.124`-style artefacts already present in the data.
+* **Truncation safeguard:** if a translation is shorter than 40% of the original length, model collapse is assumed and the original text is kept.
+* **Two-level confidence threshold:** `topic` values are often row fragments full of URLs (`"Website: | ... | Facebook: | ..."`) where `langdetect` fails and labels English as Polish or Spanish. Above `0.80` confidence, translate directly; between `0.40` and `0.80`, translate only if there is real **lexical signal** (Polish-only diacritics `ąćęłńśźż`, or at least two Spanish function words). This avoids destroying English rows such as *"Time residence permit"*, which was detected as Spanish at 0.44.
+* **On-disk cache by hash** in `rag_dataset/translations_cache/`: the first pass translates ~212,000 characters (~50 minutes of CPU); later runs reuse the cache.
 
-Instalación de los modelos (una sola vez):
+Install the models once:
 ```bash
 pip install pypdf langdetect argostranslate
 python Script/translate_to_english.py --install
 ```
 
-### 3. Troceado del Corpus e Índice Unificado (`Script/pwr_corpus_chunker.py`)
-Convierte en chunks indexables el contenido propio de los 91 PDFs de `Documents/` y el de los 36 PDFs anidados descargados:
+### 3. Corpus chunking and unified index (`Script/pwr_corpus_chunker.py`)
+Turns the content of the 91 PDFs in `Documents/` and the 36 downloaded nested PDFs into indexable chunks:
 
-1. **Extracción página a página**, para poder citar el número de página en la respuesta.
-2. **Eliminación de *boilerplate*:** estos PDFs son impresiones de páginas web, así que repiten menús, migas de pan y pies de página en cada hoja. Se descartan las líneas que aparecen en $\geq 40\%$ de las páginas de un documento (con mínimo de 3 y solo en documentos de 5 páginas o más, para que la frecuencia sea significativa), más un filtro de chrome conocido (cookies, "Strona 1 z 1", fechas de impresión).
-3. **Normalización a inglés** por página, reutilizando la caché de traducción.
-4. **Troceado sobre el flujo continuo del documento, no página a página.** Cada página se parte en unidades indivisibles (párrafos, o frases si el párrafo no cabe) etiquetadas con su número de página, y esas unidades se acumulan a lo largo de todo el documento hasta llenar 1.200 caracteres, con 200 de solape. Cada chunk hereda la página donde empieza. Trocear página a página dejaba **sin solape las fronteras de página**, y como el 84% de ellas no termina en punto, las frases partidas por un salto de hoja quedaban incompletas en ambos chunks: en `study_regulations_2026.pdf` había 9 reglas cortadas así. Se descartan los chunks de menos de 120 caracteres.
-5. **Reconstrucción de tablas con `pdfplumber`.** La extracción de texto plano aplana las tablas y **destruye la correspondencia entre encabezado, fila y valor**. En el listado de precios de residencias, los nombres salían como líneas sueltas y cada fila mostraba dos importes para lo que parecían cuatro columnas, así que era imposible saber qué residencia costaba cuánto; encima, dos tablas con precios distintos quedaban pegadas. Un LLM leyendo eso puede afirmar un precio equivocado con total seguridad. Ahora las tablas con rejilla se vuelcan en **Markdown**, con el encabezado pegado a cada valor:
-   * Solo se usa la estrategia **por líneas**; la estrategia por texto trata la página entera como una tabla y produce basura. Las tablas que la web ya renderizó como filas de texto (las tarifas de UrbanCard) no tienen rejilla y se quedan como texto plano, que ahí ya es correcto.
-   * Se exigen **al menos dos columnas**, porque `pdfplumber` marca como tabla cualquier caja con borde.
-   * Cada tabla entra como **una sola unidad** y, si no cabe en un chunk, se parte **repitiendo el encabezado**, para que ninguna fila quede huérfana de sus nombres de columna. El solape también se recorta si caería dentro de una tabla.
-6. **Enlaces adjuntos al chunk:** cada chunk de contenido lleva en su cabecera las URLs incrustadas en su propia página (máximo 8, porque las páginas de horarios llegan a tener casi 100), y cada chunk de PDF anidado lleva su URL de descarga directa. Así el LLM puede citar el contenido y dar el enlace a la vez.
+1. **Page-by-page extraction**, so answers can cite page numbers.
+2. **Boilerplate removal:** these PDFs are prints of web pages, so menus, breadcrumbs and footers repeat on every sheet. Lines that appear on $\geq 40\%$ of a document’s pages are dropped (minimum count 3, and only for documents with 5+ pages so frequency is meaningful), plus a filter for known web chrome (cookies, "Strona 1 z 1", print dates).
+3. **Normalization to English** per page, reusing the translation cache.
+4. **Chunking on the continuous document stream, not page by page.** Each page is split into indivisible units (paragraphs, or sentences if a paragraph does not fit) tagged with their page number; units accumulate across the whole document up to 1,200 characters with 200 overlap. Each chunk inherits the page where it starts. Page-by-page chunking left **no overlap at page boundaries**, and because 84% of pages do not end with a period, sentences split by a page break were incomplete in both chunks: `study_regulations_2026.pdf` had 9 rules cut that way. Chunks shorter than 120 characters are discarded.
+5. **Table reconstruction with `pdfplumber`.** Plain-text extraction flattens tables and **destroys the header / row / value correspondence**. In the dormitory price list, names appeared as loose lines and each row showed two amounts that looked like four columns, so it was impossible to know which dorm cost what; two tables with different prices were also glued together. An LLM reading that can state a wrong price with full confidence. Grid tables are now dumped as **Markdown**, with the header attached to each value:
+   * Only the **line** strategy is used; the text strategy treats the whole page as a table and produces garbage. Tables already rendered as text rows (UrbanCard fares) have no grid and stay as plain text, which is correct there.
+   * At least **two columns** are required, because `pdfplumber` marks any bordered box as a table.
+   * Each table enters as **one unit** and, if it does not fit in a chunk, is split while **repeating the header**, so no data row loses its column names. Overlap is also trimmed if it would fall inside a table.
+6. **Links attached to the chunk:** each content chunk carries in its header the URLs embedded on its own page (max 8, because timetable pages can have almost 100), and each nested-PDF chunk carries its direct download URL. The LLM can therefore cite content and give the link together.
 
-**Imágenes:** no hay OCR, así que lo que solo existe como imagen no se indexa. Afecta a 6 de 313 páginas (portadas, fotos de residencias y dos horarios en formato gráfico). El caso extremo es `application_for_registering_the_residence.pdf`, un escaneo cuyas 6 páginas dan 0 caracteres; ahí la degradación es la correcta, porque su ficha `link_resource` conserva la URL y el chatbot puede ofrecer la descarga aunque no cite el contenido.
+**Images:** there is no OCR, so content that exists only as an image is not indexed. This affects 6 of 313 pages (covers, dorm photos, and two graphic timetables). The extreme case is `application_for_registering_the_residence.pdf`, a scan whose 6 pages yield 0 characters; degradation is correct there because its `link_resource` card still keeps the URL and the chatbot can offer the download even without citing body text.
 
-Hay tres tipos de chunk en `metadata.chunk_type`:
+Three chunk types in `metadata.chunk_type`:
 
-| `chunk_type` | Qué es | Para qué sirve |
+| `chunk_type` | What it is | What it is for |
 | --- | --- | --- |
-| `link_resource` | Ficha breve de una URL única | Responder "dame el enlace / el PDF" |
-| `document_content` | Contenido de los PDFs de `Documents/` | Responder con la explicación del procedimiento |
-| `nested_pdf_content` | Contenido de los PDFs descargados | Detalle normativo (tasas, becas, residencias) |
+| `link_resource` | Short card for a unique URL | Answer “give me the link / the PDF” |
+| `document_content` | Content from `Documents/` PDFs | Answer with the procedure explanation |
+| `nested_pdf_content` | Content from downloaded PDFs | Regulatory detail (fees, scholarships, dorms) |
 
 ```bash
 python Script/pwr_corpus_chunker.py
 ```
 
-### 4. Estructura de Carpetas del Proyecto
+### 4. Project folder structure
 ```text
 .
 ├── projectContext.md
-├── Documents/                         # 91 PDFs fuente (páginas y normativas guardadas en PDF)
+├── requirements.txt
+├── .env.example
+├── Documents/                         # 91 source PDFs (pages and regulations saved as PDF)
 ├── Script/
-│   ├── pwr_rag_extractor_and_downloader.py   # Paso 1: enlaces + descargas
-│   ├── pwr_corpus_chunker.py                 # Paso 2: troceado + índice unificado
-│   └── translate_to_english.py               # Capa de normalización a inglés (Argos Translate)
+│   ├── pwr_rag_extractor_and_downloader.py   # Step 1: links + downloads
+│   ├── pwr_corpus_chunker.py                 # Step 2: chunking + unified index
+│   └── translate_to_english.py               # English normalization layer (Argos Translate)
+├── app/                               # FastAPI RAG backend
+│   ├── main.py                        # Serves StudentLife + POST /api/ask
+│   └── rag/                           # Chroma + BM25 hybrid retrieval + Groq
+├── studentlife/                       # Static multi-page frontend
 └── rag_dataset/
-    ├── downloaded_pdfs/               # 36 PDFs secundarios descargados automáticamente
-    ├── extracted_text/                # Texto de cada PDF descargado, ya en inglés
-    ├── source_text_en/                # Traducción al inglés de los 5 PDFs fuente no ingleses
-    ├── translations_cache/            # Caché de traducciones por hash
-    ├── pwr_rag_index.json             # ←— ÍNDICE A CARGAR EN LA VECTOR DB (1.754 chunks)
-    ├── pwr_rag_chunks.json            # Fichas de enlace (787)
-    ├── pwr_corpus_chunks.json         # Chunks de contenido (967)
-    ├── pwr_links_index.json           # Índice ligero de los 787 enlaces (solo metadatos)
-    ├── translated_sources.json        # Qué PDFs fuente se tradujeron y desde qué idioma
-    ├── pwr_important_info_with_links.md
-    ├── run_log.txt
-    └── corpus_log.txt
+    ├── downloaded_pdfs/               # 36 secondary PDFs downloaded automatically
+    ├── extracted_text/                # Text of each downloaded PDF, already in English
+    ├── source_text_en/                # English translations of the 5 non-English source PDFs
+    ├── translations_cache/            # Translation cache by hash
+    ├── chroma/                        # Persistent Chroma vectors (local, regenerable)
+    ├── pwr_rag_index.json             # ← INDEX TO LOAD INTO THE VECTOR DB (1,801 chunks)
+    ├── pwr_rag_chunks.json            # Link cards (787)
+    ├── pwr_corpus_chunks.json         # Content chunks (967)
+    ├── pwr_links_index.json           # Lightweight index of the 787 links (metadata only)
+    ├── translated_sources.json        # Which source PDFs were translated and from which language
+    └── pwr_important_info_with_links.md
 ```
 
-### 5. Ejecución del Pipeline Completo
+### 5. Running the full pipeline
 ```bash
+pip install -r requirements.txt
 pip install pypdf pdfplumber langdetect argostranslate
-python Script/translate_to_english.py --install     # modelos pl->en y es->en, una sola vez
-python Script/pwr_rag_extractor_and_downloader.py   # enlaces, descargas y fichas de recurso
-python Script/pwr_corpus_chunker.py                 # troceado e índice unificado
+python Script/translate_to_english.py --install     # pl->en and es->en models, once
+python Script/pwr_rag_extractor_and_downloader.py   # links, downloads and resource cards
+python Script/pwr_corpus_chunker.py                 # chunking and unified index
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-Opciones del extractor:
-* `--documents-dir RUTA`: usar otra carpeta de PDFs de origen.
-* `--no-download`: solo extraer enlaces, sin descargar ningún PDF anidado.
-* `--no-parse-downloaded`: no extraer el texto interno de los PDFs descargados, de forma que el RAG devuelva únicamente el enlace de descarga.
-* `--no-translate`: dejar el polaco y el español sin normalizar (solo para depuración).
 
-Opciones del chunker: `--no-translate` y `--no-tables` (desactiva la reconstrucción de tablas).
+Extractor options:
+* `--documents-dir PATH`: use another source PDF folder.
+* `--no-download`: only extract links, without downloading nested PDFs.
+* `--no-parse-downloaded`: do not extract body text from downloaded PDFs, so the RAG returns only the download link.
+* `--no-translate`: leave Polish and Spanish unnormalized (debugging only).
 
-### 6. Resultado de la Última Ejecución
-A partir de los 91 PDFs de `Documents/` se extrajeron **2.582 enlaces incrustados**, que corresponden a **787 URLs únicas**:
+Chunker options: `--no-translate` and `--no-tables` (disable table reconstruction).
 
-| Tipo | Cantidad | Tratamiento |
+### 6. Result of the latest run
+From the 91 PDFs in `Documents/`, **2,582 embedded links** were extracted, corresponding to **787 unique URLs**:
+
+| Type | Count | Handling |
 | --- | --- | --- |
-| `webpage` | 667 | Solo enlace directo |
-| `email` | 68 | Solo contacto |
-| `pdf_file` | 36 | Descargado + texto indexado |
-| `video` | 10 | Solo enlace directo |
-| `unresolved_link` | 5 | Enlace roto, descartable |
-| `phone` | 1 | Solo contacto |
+| `webpage` | 667 | Direct link only |
+| `email` | 68 | Contact only |
+| `pdf_file` | 36 | Downloaded + text indexed |
+| `video` | 10 | Direct link only |
+| `unresolved_link` | 5 | Broken link, discardable |
+| `phone` | 1 | Contact only |
 
-Los 36 PDFs descargados ocupan unos 95 MB. Uno de ellos (`application_for_registering_the_residence.pdf`) es un formulario escaneado sin capa de texto, por lo que solo aporta su enlace de descarga.
+The 36 downloaded PDFs occupy about 95 MB. One of them (`application_for_registering_the_residence.pdf`) is a scanned form with no text layer, so it only contributes its download link.
 
-**Estado lingüístico tras la normalización:** los 35 textos indexados de PDFs anidados están en inglés (17 traducidos desde el polaco), y los 5 PDFs fuente no ingleses tienen su versión inglesa en `source_text_en/`. Cada chunk registra su procedencia en `metadata.original_language` e `metadata.indexed_language`. Quedan unos pocos fragmentos etiquetados como polaco o español que son en realidad nombres propios no traducibles (paradas de tranvía, calles, enlaces de Facebook): traducirlos sería contraproducente, porque el estudiante necesita el nombre original para orientarse.
+**Language status after normalization:** all 35 indexed nested-PDF texts are in English (17 translated from Polish), and the 5 non-English source PDFs have English versions in `source_text_en/`. Each chunk records provenance in `metadata.original_language` and `metadata.indexed_language`. A few fragments remain labelled Polish or Spanish that are actually non-translatable proper names (tram stops, streets, Facebook links): translating them would be counterproductive, because students need the original name to navigate.
 
-**Índice final (`pwr_rag_index.json`): 1.801 chunks**, todos en inglés.
+**Final index (`pwr_rag_index.json`): 1,801 chunks**, all in English.
 
 | `chunk_type` | Chunks |
 | --- | --- |
 | `link_resource` | 787 |
-| `document_content` | 577 (de los 91 PDFs, 313 páginas) |
-| `nested_pdf_content` | 437 (de los 36 PDFs descargados) |
+| `document_content` | 577 (from the 91 PDFs, 313 pages) |
+| `nested_pdf_content` | 437 (from the 36 downloaded PDFs) |
 
-De ellos, **64 chunks en 20 documentos contienen tablas Markdown** reconstruidas.
+Of these, **64 chunks across 20 documents contain reconstructed Markdown tables**.
 
-Tamaño de chunk: mediana de 1.165 caracteres y máximo de 2.768, apto para cualquier modelo de embeddings. El máximo supera los 1.200 del troceado porque el límite se aplica al cuerpo y la cabecera añade el título, la página y hasta 8 URLs, que en los enlaces `/d/` de PWr son muy largas. El campo `metadata.char_count` guarda solo el cuerpo.
+Chunk size: median 1,165 characters and max 2,768, suitable for any embedding model. The max exceeds the 1,200 chunking limit because the limit applies to the body while the header adds title, page and up to 8 URLs, and PWr `/d/` links are very long. `metadata.char_count` stores body length only.
 
-### 7. Validación de la Recuperación
-Comprobaciones hechas sobre el índice final:
+### 7. Retrieval validation
+Checks on the final index:
 
-* **Continuidad:** 0 pares de chunks consecutivos sin solape (incluidas las fronteras de página) y números de página monótonos en los 91 documentos.
-* **Integridad de tablas:** 0 chunks con filas de tabla sin encabezado y 0 chunks con el artefacto `124` del traductor.
-* **Recuperación BM25:** las preguntas del benchmark devuelven las fuentes correctas. *"how to open a bank account"* devuelve `bank_account.pdf` y su ficha de enlace; *"miss an examination because of illness"* devuelve `study_regulations_2026`; *"transfer and recognition of ECTS points"* devuelve el reglamento p.16; *"psychological support"* devuelve el enlace de `dzd.pwr.edu.pl`; *"price of a single room in a student dormitory"* devuelve las dos tablas Markdown del listado de precios.
-* **Cobertura:** todos los temas de las 50 preguntas tienen material en el índice, salvo los huecos anotados abajo.
+* **Continuity:** 0 pairs of consecutive chunks without overlap (including page boundaries) and monotonic page numbers across the 91 documents.
+* **Table integrity:** 0 chunks with header-less table rows and 0 chunks with the translator `124` artefact.
+* **BM25 retrieval:** benchmark questions return the right sources. *"how to open a bank account"* returns `bank_account.pdf` and its link card; *"miss an examination because of illness"* returns `study_regulations_2026`; *"transfer and recognition of ECTS points"* returns the regulations p.16; *"psychological support"* returns the `dzd.pwr.edu.pl` link; *"price of a single room in a student dormitory"* returns both Markdown price tables.
+* **Coverage:** all 50 question topics have material in the index, except the gaps noted below.
 
-### 8. Pendiente
-* **Cobertura floja en las preguntas 41 y 42** (tiendas de alimentación y restaurantes asequibles cerca del campus): apenas hay material en el corpus, solo menciones a comedores universitarios. Conviene añadir alguna fuente. El reciclaje (pregunta 49) también va justo, con ~10 chunks: falta guardar `ekosystem.wroc.pl/segregacja-odpadow` como PDF en `Documents/`.
-* **Construir la base vectorial** cargando `pwr_rag_index.json` en Chroma, Qdrant o FAISS, y conectar el *system prompt* de abajo.
-* Considerar **recuperación híbrida** (BM25 + denso): las fichas `link_resource` son cortas y se benefician del léxico, mientras que el contenido explicativo funciona mejor con embeddings densos.
+### 8. Online RAG application
+* Hybrid retrieval is implemented in `app/rag/`: **20** Chroma candidates + **20** BM25 candidates fused with **RRF**, then the top **6** chunks are sent to Groq (`openai/gpt-oss-120b` by default).
+* FastAPI serves the StudentLife frontend from `studentlife/` and answers `POST /api/ask` with JSON `{ answer, answer_html, sources, error }`.
+* Weak coverage remains on questions **41 and 42** (affordable groceries and restaurants near campus): the corpus mostly mentions university canteens. Recycling (question 49) is also thin (~10 chunks): consider saving `ekosystem.wroc.pl/segregacja-odpadow` as a PDF in `Documents/`.
 
 ---
 
-## 🤖 Configuración del System Prompt para el Chatbot RAG
+## System Prompt Configuration for the RAG Chatbot
 
-Para garantizar que el modelo generativo (LLM) entregue siempre los vínculos de descarga y correos oficiales cuando responda en el chat, se debe utilizar el siguiente **System Prompt**:
+To ensure the generative model (LLM) always returns official download links and emails when answering in chat, use the following **system prompt** (also defined in `app/rag/generate.py`):
 
 ```text
 You are an academic and student-life assistant for international and Erasmus+ students at Wrocław University of Science and Technology (Wrocław Tech / PWr) and the city of Wrocław.
@@ -329,4 +337,6 @@ Answer the user's question clearly and accurately using ONLY the provided retrie
 CRITICAL INSTRUCTIONS FOR LINKS AND CONTACTS:
 1. Whenever the retrieved context contains a "Direct Link / Download URL", a web portal URL, or an official email address relevant to the user's question, you MUST include the exact clickable link in Markdown format (e.g., [Download Official Guide](URL)) and the email address in your response.
 2. If the user asks how to perform a procedure (e.g., opening a bank account, checking dormitories, or applying for a scholarship), explain the steps found in the context AND provide the direct link to download the corresponding file or presentation.
+3. If the context is insufficient, say so briefly and point to any related official link found in the context. Do not invent URLs, emails, fees, or deadlines.
+4. Answer in English.
 ```

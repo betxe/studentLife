@@ -1,1 +1,1 @@
-"""Asistente RAG para estudiantes Erasmus+ de Wrocław Tech (PWr)."""
+"""RAG assistant for Erasmus+ students at Wrocław Tech (PWr)."""

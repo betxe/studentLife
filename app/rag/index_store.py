@@ -1,6 +1,6 @@
 """
-Carga `pwr_rag_index.json`, embebe los chunks con BGE-small y los persiste en Chroma.
-El índice BM25 se arma en memoria: 1.801 documentos caben enteros.
+Load `pwr_rag_index.json`, embed chunks with BGE-small, and persist them in Chroma.
+The BM25 index is built in memory: 1,801 documents fit entirely.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def _fingerprint(chunks: list[dict]) -> str:
 
 
 def _chroma_meta(chunk: dict) -> dict:
-    """Chroma solo acepta str/int/float/bool; las listas y None se aplanan."""
+    """Chroma only accepts str/int/float/bool; lists and None are flattened."""
     meta = chunk.get("metadata") or {}
     urls = meta.get("urls_on_page") or []
     if meta.get("direct_url"):
@@ -69,7 +69,7 @@ class RagStore:
     def __init__(self) -> None:
         if not JSON_INDEX.exists():
             raise FileNotFoundError(
-                f"No se encontró {JSON_INDEX}. Ejecuta primero python Script/pwr_corpus_chunker.py"
+                f"Missing {JSON_INDEX}. Run python Script/pwr_corpus_chunker.py first."
             )
         self.chunks: list[dict] = json.loads(JSON_INDEX.read_text(encoding="utf-8"))
         self.chunks_by_id: dict[str, dict] = {c["id"]: c for c in self.chunks}
@@ -79,7 +79,7 @@ class RagStore:
 
     def _load_embedder(self) -> SentenceTransformer:
         if self.embedder is None:
-            print(f"Cargando embeddings {EMBEDDING_MODEL} ...")
+            print(f"Loading embeddings {EMBEDDING_MODEL} ...")
             self.embedder = SentenceTransformer(EMBEDDING_MODEL)
         return self.embedder
 
@@ -107,7 +107,7 @@ class RagStore:
             FINGERPRINT_PATH.write_text(expected, encoding="utf-8")
         else:
             collection = client.get_collection(COLLECTION_NAME)
-            print(f"Chroma ya indexado: {collection.count()} chunks")
+            print(f"Chroma already indexed: {collection.count()} chunks")
 
         self.collection = collection
         self._build_bm25()
@@ -115,7 +115,7 @@ class RagStore:
     def _embed_all(self, collection) -> None:
         model = self._load_embedder()
         total = len(self.chunks)
-        print(f"Embebiendo {total} chunks en Chroma ...")
+        print(f"Embedding {total} chunks into Chroma ...")
         for start in range(0, total, BATCH_SIZE):
             batch = self.chunks[start:start + BATCH_SIZE]
             texts = [c["text"] for c in batch]
@@ -159,7 +159,7 @@ class RagStore:
 
     def dense_ids(self, query: str, k: int = 20) -> list[str]:
         if self.collection is None:
-            raise RuntimeError("Llama a ensure_index() antes de buscar.")
+            raise RuntimeError("Call ensure_index() before searching.")
         result = self.collection.query(
             query_embeddings=[self.embed_query(query)],
             n_results=min(k, len(self.chunks)),
@@ -171,7 +171,7 @@ class RagStore:
         import math
 
         if self._bm25 is None:
-            raise RuntimeError("Llama a ensure_index() antes de buscar.")
+            raise RuntimeError("Call ensure_index() before searching.")
         terms = tokenize(query)
         if not terms:
             return []
@@ -199,7 +199,7 @@ class RagStore:
 def main() -> None:
     store = RagStore()
     store.ensure_index(force="--force" in sys.argv)
-    print(f"Listo: {len(store.chunks)} chunks en {CHROMA_DIR}")
+    print(f"Ready: {len(store.chunks)} chunks in {CHROMA_DIR}")
 
 
 if __name__ == "__main__":

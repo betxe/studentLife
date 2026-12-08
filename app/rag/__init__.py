@@ -1,1 +1,1 @@
-"""Recuperación híbrida (BM25 + Chroma) y generación con Groq."""
+"""Hybrid retrieval (BM25 + Chroma) and Groq generation."""

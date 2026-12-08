@@ -1,4 +1,4 @@
-"""Comprueba el retriever híbrido con las preguntas de control del plan."""
+"""Smoke-test the hybrid retriever with the plan's control questions."""
 
 from __future__ import annotations
 

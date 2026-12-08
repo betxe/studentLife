@@ -1,4 +1,4 @@
-"""Servidor FastAPI: StudentLife (front estático) + RAG híbrido + Groq."""
+"""FastAPI server: StudentLife static frontend + hybrid RAG + Groq."""
 
 from __future__ import annotations
 

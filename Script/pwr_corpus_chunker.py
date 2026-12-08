@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Troceador del corpus principal del RAG de PWr (Wrocław Tech).
+Main corpus chunker for the PWr (Wrocław Tech) RAG.
 
-Convierte el contenido de los 91 PDFs de `Documents/` en chunks listos para indexar:
-extrae el texto página a página, elimina el *boilerplate* de navegación que repiten los PDFs
-generados por impresión web, normaliza el idioma a inglés y adjunta a cada chunk los enlaces
-directos presentes en su página, para que el chatbot pueda responder con contenido y enlace.
+Turns the 91 PDFs in `Documents/` into index-ready chunks: extracts text page by page,
+strips navigation boilerplate repeated by web-print PDFs, normalizes language to English,
+and attaches the direct links found on each page so the chatbot can answer with content and links.
 
-Genera además `pwr_rag_index.json`, la unión de estos chunks de contenido con los chunks de
-enlaces de `pwr_rag_extractor_and_downloader.py`: es el único fichero que hay que indexar.
+Also writes `pwr_rag_index.json`, the merge of these content chunks with the link chunks from
+`pwr_rag_extractor_and_downloader.py`: that is the only file that must be indexed.
 """
 
 import argparse
@@ -25,7 +24,7 @@ import pypdf
 from pwr_rag_extractor_and_downloader import extract_links_and_text_from_pdf
 from translate_to_english import ensure_english, translate_fragments
 
-# pdfminer (bajo pdfplumber) avisa de fuentes sin FontBBox en estos PDFs; es inocuo.
+# pdfminer (under pdfplumber) warns about fonts without FontBBox in these PDFs; it is harmless.
 logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -37,12 +36,12 @@ OUTPUT_DIR = PROJECT_ROOT / "rag_dataset"
 
 CHUNK_CHARS = 1200
 CHUNK_OVERLAP = 200
-# Por debajo de este tamaño un chunk es ruido (restos de cabecera, pies de página sueltos).
+# Below this size a chunk is noise (leftover headers, orphan footers).
 MIN_CHUNK_CHARS = 120
-# Máximo de enlaces que se adjuntan a un chunk: hay páginas de horarios con casi 100.
+# Max links attached to a chunk: timetable pages can have almost 100.
 MAX_LINKS_PER_CHUNK = 8
 
-# Chrome de las webs de PWr/Wrocław que no aporta nada al RAG y contamina la recuperación.
+# Web chrome from PWr/Wrocław sites that adds nothing to the RAG and pollutes retrieval.
 BOILERPLATE_PATTERNS = [
     re.compile(r"^\s*(cookie|cookies|privacy policy|polityka|deklaracja dost)", re.IGNORECASE),
     re.compile(r"^\s*(strona|page)\s+\d+\s+(z|of)\s+\d+\s*$", re.IGNORECASE),
@@ -53,18 +52,18 @@ BOILERPLATE_PATTERNS = [
 
 
 def document_title(pdf_path: Path) -> str:
-    """Convierte el nombre de archivo en un título legible (los PDFs vienen de títulos web)."""
+    """Turn a filename into a readable title (PDFs come from web page titles)."""
     name = pdf_path.stem
     name = name.replace(" _ ", " — ").replace("_", " ")
     return re.sub(r"\s+", " ", name).strip()
 
 
 def extract_pages(pdf_path: Path) -> list[str]:
-    """Devuelve el texto de cada página del PDF."""
+    """Return the text of each PDF page."""
     try:
         reader = pypdf.PdfReader(str(pdf_path))
     except Exception as e:
-        print(f"  [!] No se pudo abrir {pdf_path.name}: {e}")
+        print(f"  [!] Could not open {pdf_path.name}: {e}")
         return []
 
     pages = []
@@ -78,18 +77,18 @@ def extract_pages(pdf_path: Path) -> list[str]:
 
 def _table_to_markdown(rows: list[list[str | None]], language: str) -> str:
     """
-    Convierte una tabla de pdfplumber en Markdown, traduciendo celda a celda.
+    Convert a pdfplumber table to Markdown, translating cell by cell.
 
-    Nunca se envía la tabla montada al traductor: el modelo es->en convierte la barra
-    vertical en el número 124 y destruye la estructura.
+    Never send the assembled table to the translator: the es->en model turns the vertical
+    bar into the number 124 and destroys the structure.
     """
     cleaned = []
     for row in rows:
         cells = [" ".join((cell or "").split()) for cell in row]
         if any(cells):
             cleaned.append(cells)
-    # Hacen falta encabezado y datos, y al menos dos columnas: pdfplumber marca como tabla
-    # cualquier caja con borde, y una "tabla" de una columna es solo ruido.
+    # Need a header and data, and at least two columns: pdfplumber marks as a table
+    # any bordered box, and a one-column "table" is just noise.
     if len(cleaned) < 2 or max(len(row) for row in cleaned) < 2:
         return ""
 
@@ -107,8 +106,8 @@ def _table_to_markdown(rows: list[list[str | None]], language: str) -> str:
 
 def split_markdown_table(markdown: str, size: int = CHUNK_CHARS) -> list[str]:
     """
-    Parte una tabla demasiado grande repitiendo el encabezado en cada trozo, de modo que
-    ninguna fila quede huérfana de sus nombres de columna al cruzar un límite de chunk.
+    Split an oversized table by repeating the header in each piece so no data row loses
+    its column names when crossing a chunk boundary.
     """
     lines = markdown.splitlines()
     if len(lines) <= 2:
@@ -132,12 +131,11 @@ def split_markdown_table(markdown: str, size: int = CHUNK_CHARS) -> list[str]:
 def extract_tables_markdown(pdf_path: Path,
                             languages_by_page: dict[int, str]) -> dict[int, list[str]]:
     """
-    Detecta las tablas con rejilla de cada página y las devuelve en Markdown.
+    Detect grid tables on each page and return them as Markdown.
 
-    Solo se usa la estrategia por líneas: la estrategia por texto trata la página entera
-    como una tabla y produce basura. Las tablas que la web ya renderizó como filas de texto
-    (p. ej. las tarifas de UrbanCard) no tienen rejilla y se quedan como texto plano, que
-    en esos casos ya es correcto.
+    Only the line strategy is used: the text strategy treats the whole page as a table and
+    produces garbage. Tables already rendered as text rows (e.g. UrbanCard fares) have no
+    grid and stay as plain text, which is correct in those cases.
     """
     tables_by_page: dict[int, list[str]] = {}
     try:
@@ -152,16 +150,15 @@ def extract_tables_markdown(pdf_path: Path,
                 if blocks:
                     tables_by_page[page_num] = blocks
     except Exception as e:
-        print(f"  [!] No se pudieron leer tablas de {pdf_path.name}: {e}")
+        print(f"  [!] Could not read tables from {pdf_path.name}: {e}")
 
     return tables_by_page
 
 
 def strip_boilerplate(pages: list[str]) -> list[str]:
     """
-    Elimina las líneas que se repiten en la mayoría de las páginas (menús, migas de pan,
-    pies de página) y el chrome web conocido. Solo se aplica con suficientes páginas para
-    que la frecuencia sea significativa.
+    Drop lines that repeat on most pages (menus, breadcrumbs, footers) and known web chrome.
+    Applied only when there are enough pages for the frequency to be meaningful.
     """
     cleaned_pages = []
     repeated: set[str] = set()
@@ -169,7 +166,7 @@ def strip_boilerplate(pages: list[str]) -> list[str]:
     if len(pages) >= 5:
         counts = collections.Counter()
         for page in pages:
-            # Una línea cuenta una vez por página, no por aparición.
+            # A line counts once per page, not per occurrence.
             counts.update({line.strip() for line in page.splitlines() if line.strip()})
         threshold = max(3, int(len(pages) * 0.4))
         repeated = {
@@ -193,8 +190,8 @@ def strip_boilerplate(pages: list[str]) -> list[str]:
 
 def split_units(text: str, size: int = CHUNK_CHARS) -> list[str]:
     """
-    Parte el texto en las unidades mínimas que no conviene romper: párrafos, y si un
-    párrafo no cabe en un chunk (tablas, artículos de reglamento), sus frases.
+    Split text into the smallest units that should not be broken: paragraphs, and if a
+    paragraph does not fit in a chunk (tables, regulation articles), its sentences.
     """
     units = []
     for paragraph in (p.strip() for p in re.split(r"\n\s*\n|\n", text)):
@@ -209,9 +206,9 @@ def split_units(text: str, size: int = CHUNK_CHARS) -> list[str]:
 
 def _trim_overlap(tail: str) -> str:
     """
-    Limpia el texto que arrastra el solape para que no empiece con filas de tabla sueltas.
-    El recorte de 200 caracteres puede caer dentro de una tabla, y unas filas sin su
-    encabezado son justo lo que esta reconstrucción trata de evitar.
+    Clean overlap tail text so it does not start with orphan table rows.
+    A 200-character trim can land inside a table, and header-less rows are exactly what
+    this reconstruction tries to avoid.
     """
     if "|" not in tail:
         return tail
@@ -221,12 +218,12 @@ def _trim_overlap(tail: str) -> str:
 def chunk_units(units: list[tuple[str, int | None]], size: int = CHUNK_CHARS,
                 overlap: int = CHUNK_OVERLAP) -> list[tuple[str, int | None]]:
     """
-    Agrupa unidades etiquetadas con su página en chunks de hasta `size` caracteres y
-    devuelve (texto, página donde empieza el chunk).
+    Group page-tagged units into chunks of up to `size` characters and return
+    (text, page where the chunk starts).
 
-    Las unidades llegan en el flujo continuo del documento completo, no página a página:
-    así el solape también cruza las fronteras de página y una frase partida por un salto
-    de hoja queda íntegra en al menos uno de los dos chunks.
+    Units arrive in one continuous document stream, not page by page: overlap therefore
+    also crosses page boundaries and a sentence split by a page break stays whole in at
+    least one of the two chunks.
     """
     chunks: list[tuple[str, int | None]] = []
     current = ""
@@ -236,8 +233,8 @@ def chunk_units(units: list[tuple[str, int | None]], size: int = CHUNK_CHARS,
         if current and len(current) + len(unit_text) + 1 > size:
             chunks.append((current.strip(), start_page))
             current = _trim_overlap(current[-overlap:]) if overlap else ""
-            # El texto arrastrado por el solape no decide la página: la fija la primera
-            # unidad completa del nuevo chunk.
+            # Overlap tail text does not decide the page: the first complete
+            # unit of the new chunk does.
             start_page = None
         if start_page is None:
             start_page = page
@@ -250,12 +247,12 @@ def chunk_units(units: list[tuple[str, int | None]], size: int = CHUNK_CHARS,
 
 
 def chunk_text(text: str) -> list[str]:
-    """Trocea un texto sin paginación (los PDFs anidados se guardan ya concatenados)."""
+    """Chunk text without pagination (nested PDFs are already stored concatenated)."""
     return [body for body, _ in chunk_units([(unit, None) for unit in split_units(text)])]
 
 
 def links_by_page(pdf_path: Path) -> dict[int, list[str]]:
-    """Agrupa por número de página los enlaces incrustados del PDF."""
+    """Group embedded PDF links by page number."""
     grouped: dict[int, list[str]] = collections.defaultdict(list)
     for item in extract_links_and_text_from_pdf(pdf_path):
         url = item["url"]
@@ -266,7 +263,7 @@ def links_by_page(pdf_path: Path) -> dict[int, list[str]]:
 
 def build_corpus_chunks(documents_dir: Path, translate: bool = True,
                         tables_enabled: bool = True) -> list[dict]:
-    """Construye los chunks de contenido de todos los PDFs del corpus, en inglés."""
+    """Build content chunks for every corpus PDF, in English."""
     pdf_files = sorted(documents_dir.glob("*.pdf"))
     documents = []
     chunk_id = 0
@@ -274,7 +271,7 @@ def build_corpus_chunks(documents_dir: Path, translate: bool = True,
     for n, pdf_path in enumerate(pdf_files, start=1):
         pages = extract_pages(pdf_path)
         if not any(p.strip() for p in pages):
-            print(f"  [{n:>3}/{len(pdf_files)}] {pdf_path.name[:62]:<62} -> sin capa de texto")
+            print(f"  [{n:>3}/{len(pdf_files)}] {pdf_path.name[:62]:<62} -> no text layer")
             continue
 
         pages = strip_boilerplate(pages)
@@ -283,8 +280,8 @@ def build_corpus_chunks(documents_dir: Path, translate: bool = True,
         languages = set()
         units: list[tuple[str, int | None]] = []
 
-        # Se traduce página a página (mantiene la caché y los números de página), pero las
-        # unidades se acumulan en un único flujo por documento antes de trocear.
+        # Translate page by page (keeps the cache and page numbers), but
+        # units accumulate in one stream per document before chunking.
         page_texts: dict[int, str] = {}
         page_languages: dict[int, str] = {}
         for page_num, page_text in enumerate(pages, start=1):
@@ -301,14 +298,14 @@ def build_corpus_chunks(documents_dir: Path, translate: bool = True,
             page_texts[page_num] = page_text
             page_languages[page_num] = language
 
-        # Las tablas con rejilla se añaden en Markdown al final de su página: el texto plano
-        # las aplana y rompe la correspondencia entre encabezado, fila y valor.
+        # Grid tables are appended as Markdown at the end of their page: plain text
+        # flattens them and breaks the header/row/value correspondence.
         tables = extract_tables_markdown(pdf_path, page_languages) if tables_enabled else {}
         tables_found = 0
 
         for page_num in sorted(page_texts):
             units.extend((unit, page_num) for unit in split_units(page_texts[page_num]))
-            # Cada tabla entra como una sola unidad para que el troceador no la rompa.
+            # Each table enters as one unit so the chunker does not split it.
             page_tables = tables.get(page_num)
             if page_tables:
                 tables_found += 1
@@ -342,7 +339,7 @@ def build_corpus_chunks(documents_dir: Path, translate: bool = True,
             doc_chunks += 1
 
         langs = ",".join(sorted(languages)) or "-"
-        extra = f" +{tables_found} pag. con tabla" if tables_found else ""
+        extra = f" +{tables_found} pages with tables" if tables_found else ""
         print(f"  [{n:>3}/{len(pdf_files)}] {pdf_path.name[:56]:<56} -> "
               f"{doc_chunks:>3} chunks [{langs}]{extra}")
 
@@ -351,13 +348,13 @@ def build_corpus_chunks(documents_dir: Path, translate: bool = True,
 
 def build_nested_pdf_chunks() -> list[dict]:
     """
-    Trocea el texto de los PDFs anidados descargados (ya normalizado a inglés en
-    `extracted_text/`). Cada chunk lleva su URL de descarga directa, de modo que el chatbot
-    pueda citar el contenido y ofrecer el enlace al mismo tiempo.
+    Chunk text from downloaded nested PDFs (already normalized to English in
+    `extracted_text/`). Each chunk carries its direct download URL so the chatbot can cite
+    the content and offer the link at the same time.
     """
     links_path = OUTPUT_DIR / "pwr_links_index.json"
     if not links_path.exists():
-        print(f"  [!] No se encontró {links_path.name}; sin chunks de PDFs anidados.")
+        print(f"  [!] Could not find {links_path.name}; no nested-PDF chunks.")
         return []
 
     documents = []
@@ -372,7 +369,7 @@ def build_nested_pdf_chunks() -> list[dict]:
             continue
 
         pdf_name = Path(entry["downloaded_file"]).name
-        # Se quita el prefijo de hash que añade el descargador para evitar colisiones.
+        # Strip the hash prefix added by the downloader to avoid name collisions.
         title = re.sub(r"^[0-9a-f]{8}_", "", Path(pdf_name).stem).replace("_", " ")
         pages = strip_boilerplate(text_path.read_text(encoding="utf-8").splitlines(keepends=True))
         body_text = "\n".join(pages)
@@ -408,17 +405,17 @@ def build_nested_pdf_chunks() -> list[dict]:
 
 
 def merge_with_link_chunks(corpus_chunks: list[dict]) -> list[dict]:
-    """Une los chunks de contenido con los chunks de enlaces ya generados por el extractor."""
+    """Merge content chunks with the link chunks already produced by the extractor."""
     link_path = OUTPUT_DIR / "pwr_rag_chunks.json"
     if not link_path.exists():
-        print(f"  [!] No se encontró {link_path.name}; el índice solo tendrá contenido.")
+        print(f"  [!] Could not find {link_path.name}; the index will contain content only.")
         return corpus_chunks
 
     link_chunks = json.loads(link_path.read_text(encoding="utf-8"))
     for chunk in link_chunks:
         chunk["metadata"].setdefault("chunk_type", "link_resource")
 
-    print(f"  {len(link_chunks)} chunks de enlaces + {len(corpus_chunks)} chunks de contenido")
+    print(f"  {len(link_chunks)} link chunks + {len(corpus_chunks)} content chunks")
     return link_chunks + corpus_chunks
 
 
@@ -426,47 +423,47 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--documents-dir", type=Path, default=DOCUMENTS_DIR)
     parser.add_argument("--no-translate", action="store_true",
-                        help="No normalizar el texto a inglés.")
+                        help="Do not normalize text to English.")
     parser.add_argument("--no-tables", action="store_true",
-                        help="No reconstruir las tablas con rejilla en Markdown.")
+                        help="Do not rebuild grid tables as Markdown.")
     args = parser.parse_args()
 
     if not args.documents_dir.is_dir():
-        print(f"No se encontró la carpeta de documentos: {args.documents_dir}")
+        print(f"Documents folder not found: {args.documents_dir}")
         return
 
-    print(f"1. Troceando el contenido de los PDFs en: {args.documents_dir}\n")
+    print(f"1. Chunking PDF content in: {args.documents_dir}\n")
     corpus_chunks = build_corpus_chunks(args.documents_dir,
                                         translate=not args.no_translate,
                                         tables_enabled=not args.no_tables)
 
-    print("\n2. Troceando el contenido de los PDFs anidados descargados...\n")
+    print("\n2. Chunking downloaded nested PDF content...\n")
     nested_chunks = build_nested_pdf_chunks()
     corpus_chunks += nested_chunks
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     corpus_path = OUTPUT_DIR / "pwr_corpus_chunks.json"
     corpus_path.write_text(json.dumps(corpus_chunks, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\n[OK] Chunks de contenido guardados en: {corpus_path}")
+    print(f"\n[OK] Content chunks saved to: {corpus_path}")
 
-    print("\n3. Construyendo el índice unificado para la base vectorial...")
+    print("\n3. Building the unified index for the vector store...")
     full_index = merge_with_link_chunks(corpus_chunks)
     index_path = OUTPUT_DIR / "pwr_rag_index.json"
     index_path.write_text(json.dumps(full_index, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[OK] Índice unificado guardado en: {index_path}")
+    print(f"[OK] Unified index saved to: {index_path}")
 
     chars = sum(c["metadata"].get("char_count", 0) for c in corpus_chunks)
     by_lang = collections.Counter(c["metadata"]["original_language"] for c in corpus_chunks)
     docs = len({c["metadata"]["source_document"] for c in corpus_chunks})
     sizes = sorted(len(c["text"]) for c in full_index)
-    print("\n--- Resumen ---")
-    print(f"  Documentos con contenido indexado: {docs}")
-    print(f"  Chunks del corpus principal: {len(corpus_chunks) - len(nested_chunks)}")
-    print(f"  Chunks de PDFs anidados: {len(nested_chunks)}")
-    print(f"  Media de caracteres por chunk de contenido: {chars // max(len(corpus_chunks), 1)}")
-    print(f"  Idioma original de los chunks: {dict(by_lang.most_common())}")
-    print(f"  TOTAL en el índice unificado: {len(full_index)} chunks")
-    print(f"  Tamaño de chunk (todo el índice): mediana {sizes[len(sizes) // 2]}, máximo {sizes[-1]}")
+    print("\n--- Summary ---")
+    print(f"  Documents with indexed content: {docs}")
+    print(f"  Main corpus chunks: {len(corpus_chunks) - len(nested_chunks)}")
+    print(f"  Nested PDF chunks: {len(nested_chunks)}")
+    print(f"  Average characters per content chunk: {chars // max(len(corpus_chunks), 1)}")
+    print(f"  Original language of chunks: {dict(by_lang.most_common())}")
+    print(f"  TOTAL in the unified index: {len(full_index)} chunks")
+    print(f"  Chunk size (full index): median {sizes[len(sizes) // 2]}, max {sizes[-1]}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Recuperación híbrida: BM25 + vectores Chroma, fusionados con Reciprocal Rank Fusion."""
+"""Hybrid retrieval: BM25 + Chroma vectors, fused with Reciprocal Rank Fusion."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def reciprocal_rank_fusion(rankings: list[list[str]], k: int = RRF_K) -> list[tu
 
 
 def retrieve(store: RagStore, query: str, top_k: int = DEFAULT_TOP_K) -> list[dict]:
-    """Devuelve los `top_k` chunks más relevantes, con su puntuación RRF en metadata de trabajo."""
+    """Return the top_k most relevant chunks, with their RRF score attached."""
     dense = store.dense_ids(query, k=CANDIDATES_PER_LIST)
     lexical = store.bm25_ids(query, k=CANDIDATES_PER_LIST)
     fused = reciprocal_rank_fusion([dense, lexical])

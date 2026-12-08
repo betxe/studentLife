@@ -1,4 +1,4 @@
-"""Llama a Groq con el system prompt del proyecto y los chunks recuperados."""
+"""Call Groq with the project system prompt and the retrieved chunks."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ CRITICAL INSTRUCTIONS FOR LINKS AND CONTACTS:
 3. If the context is insufficient, say so briefly and point to any related official link found in the context. Do not invent URLs, emails, fees, or deadlines.
 4. Answer in English."""
 
-# Groq retiró llama-3.3-70b-versatile en cuentas free/developer (agosto 2026).
+# Groq retired llama-3.3-70b-versatile on free/developer accounts (August 2026).
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
@@ -50,7 +50,7 @@ def generate_answer(question: str, chunks: list[dict]) -> str:
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key or api_key.startswith("replace_"):
         raise RuntimeError(
-            "Falta GROQ_API_KEY. Copia .env.example a .env y pega tu clave de https://console.groq.com/"
+            "Missing GROQ_API_KEY. Copy .env.example to .env and paste your key from https://console.groq.com/"
         )
 
     model = os.environ.get("GROQ_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL

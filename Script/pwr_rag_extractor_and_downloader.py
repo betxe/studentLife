@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Extractor de enlaces ocultos en PDFs y descargador automático para el RAG de PWr (Wrocław Tech).
-Recorre TODOS los PDFs de la carpeta `Documents/`, extrae las anotaciones (/Annots -> /URI),
-asocia cada URL con su fila de texto y descarga únicamente los recursos que realmente son PDF.
-El resto de enlaces (páginas web, vídeos, correos) no se descargan: se conservan como enlace
-directo en el dataset para que el chatbot RAG los devuelva en la respuesta.
+Hidden-link extractor and automatic downloader for the PWr (Wrocław Tech) RAG.
+Walks ALL PDFs in `Documents/`, extracts annotations (/Annots -> /URI), pairs each URL with
+its text row, and downloads only resources that are actually PDFs.
+Other links (web pages, videos, emails) are not downloaded: they are kept as direct links in
+the dataset so the RAG chatbot can return them in the answer.
 """
 
 import argparse
@@ -26,7 +26,7 @@ from translate_to_english import (LOW_CONFIDENCE_FLOOR, MIN_CONFIDENCE, SUPPORTE
 
 ROW_SEPARATOR = " | "
 
-# La consola de Windows usa cp1252 y rompería al imprimir nombres polacos (ł, ą, ś...).
+# The Windows console uses cp1252 and would break when printing Polish names (ł, ą, ś...).
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -46,7 +46,7 @@ DELAY_BETWEEN_DOWNLOADS = 0.4
 
 
 def classify_resource(uri: str) -> str:
-    """Clasifica el tipo de recurso de una URL antes de intentar cualquier descarga."""
+    """Classify the resource type of a URL before attempting any download."""
     low = uri.lower()
     if low.startswith("mailto:"):
         return "email"
@@ -56,8 +56,8 @@ def classify_resource(uri: str) -> str:
         return "pdf_file"
     if "youtube.com" in low or "youtu.be" in low or "sharepoint.com/:v:" in low:
         return "video"
-    # Los enlaces /d/ de crm.pwr.edu.pl son descargas servidas sin extensión visible:
-    # son candidatos a PDF y se confirman con la cabecera Content-Type.
+    # /d/ links on crm.pwr.edu.pl are downloads served without a visible extension:
+    # they are PDF candidates and are confirmed via the Content-Type header.
     if "/d/" in low:
         return "maybe_pdf"
     return "webpage"
@@ -65,30 +65,30 @@ def classify_resource(uri: str) -> str:
 
 def extract_links_and_text_from_pdf(pdf_path: Path) -> list[dict]:
     """
-    Extrae el texto y los hipervínculos ocultos (/Annots -> /URI) de un archivo PDF,
-    emparejando cada enlace con la línea de texto correspondiente según su coordenada vertical (Y).
+    Extract text and hidden hyperlinks (/Annots -> /URI) from a PDF file, pairing each link
+    with the matching text line by vertical coordinate (Y).
     """
     extracted_items = []
     try:
         reader = pypdf.PdfReader(str(pdf_path))
     except Exception as e:
-        print(f"  [!] No se pudo abrir {pdf_path.name}: {e}")
+        print(f"  [!] Could not open {pdf_path.name}: {e}")
         return extracted_items
 
     for page_num, page in enumerate(reader.pages, start=1):
         if "/Annots" not in page:
             continue
 
-        # 1. Recopilar todos los fragmentos de texto con su coordenada Y aproximada
+        # 1. Collect all text fragments with their approximate Y coordinate
         text_lines = []
 
         def visitor_body(text, cm, tm, font_dict, font_size):
             clean = text.strip()
             if not clean:
                 return
-            # La posición real en la página es el origen del texto (tm[4], tm[5]) transformado
-            # por la matriz gráfica actual (cm). Usar solo tm falla en los PDFs generados por
-            # impresión web, donde el texto vive dentro de XObjects con su propia traslación.
+            # The real page position is the text origin (tm[4], tm[5]) transformed
+            # by the current graphics matrix (cm). Using tm alone fails on PDFs produced by
+            # web printing, where text lives inside XObjects with their own translation.
             x = cm[0] * tm[4] + cm[2] * tm[5] + cm[4]
             y = cm[1] * tm[4] + cm[3] * tm[5] + cm[5]
             text_lines.append({"text": clean, "x": float(x), "y": float(y)})
@@ -96,9 +96,9 @@ def extract_links_and_text_from_pdf(pdf_path: Path) -> list[dict]:
         try:
             page.extract_text(visitor_text=visitor_body)
         except Exception as e:
-            print(f"  [!] Error leyendo texto de {pdf_path.name} p.{page_num}: {e}")
+            print(f"  [!] Error reading text from {pdf_path.name} p.{page_num}: {e}")
 
-        # 2. Extraer todas las anotaciones con URI de la página
+        # 2. Extract all URI annotations on the page
         try:
             annots = page["/Annots"]
         except Exception:
@@ -122,14 +122,14 @@ def extract_links_and_text_from_pdf(pdf_path: Path) -> list[dict]:
                 y_min, y_max = y_max, y_min
             y_center = (y_min + y_max) / 2.0
 
-            # Buscar el texto que está en la misma franja horizontal (tolerancia de +-22 pt en Y)
+            # Find text in the same horizontal band (+-22 pt Y tolerance)
             matching_texts = [
                 item["text"]
                 for item in text_lines
                 if (y_min - 22.0) <= item["y"] <= (y_max + 22.0)
             ]
             if not matching_texts and text_lines:
-                # Respaldo: la línea más cercana verticalmente, si está razonablemente cerca.
+                # Fallback: nearest vertical line, if reasonably close.
                 nearest = min(text_lines, key=lambda item: abs(item["y"] - y_center))
                 if abs(nearest["y"] - y_center) <= 80.0:
                     matching_texts = [nearest["text"]]
@@ -148,20 +148,20 @@ def extract_links_and_text_from_pdf(pdf_path: Path) -> list[dict]:
 
 
 def scan_all_documents(documents_dir: Path) -> list[dict]:
-    """Recorre todos los PDFs de la carpeta de documentos y acumula sus enlaces incrustados."""
+    """Walk every PDF in the documents folder and collect embedded links."""
     pdf_files = sorted(p for p in documents_dir.glob("*.pdf"))
     all_items = []
 
     for n, pdf_path in enumerate(pdf_files, start=1):
         items = extract_links_and_text_from_pdf(pdf_path)
-        print(f"  [{n:>3}/{len(pdf_files)}] {pdf_path.name[:70]:<70} -> {len(items):>4} enlaces")
+        print(f"  [{n:>3}/{len(pdf_files)}] {pdf_path.name[:70]:<70} -> {len(items):>4} links")
         all_items.extend(items)
 
     return all_items
 
 
 def group_items_by_url(items: list[dict]) -> list[dict]:
-    """Agrupa los enlaces repetidos en los distintos documentos en un único recurso por URL."""
+    """Group repeated links across documents into one resource per URL."""
     grouped: dict[str, dict] = {}
 
     for item in items:
@@ -177,14 +177,14 @@ def group_items_by_url(items: list[dict]) -> list[dict]:
         entry["sources"].append({"source_pdf": item["source_pdf"], "page": item["page"]})
 
     for entry in grouped.values():
-        # El contexto más largo suele ser la fila completa de la tabla: es el mejor "topic".
+        # The longest context is usually the full table row: it makes the best "topic".
         entry["topic"] = max(entry["contexts"], key=len) if entry["contexts"] else ""
 
     return sorted(grouped.values(), key=lambda e: e["url"])
 
 
 def _safe_filename(url: str, content_disposition: str | None) -> str:
-    """Deriva un nombre de archivo .pdf legible y único a partir de la URL o la cabecera HTTP."""
+    """Derive a readable unique .pdf filename from the URL or HTTP header."""
     name = ""
     if content_disposition:
         match = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";]+)"?', content_disposition)
@@ -196,22 +196,22 @@ def _safe_filename(url: str, content_disposition: str | None) -> str:
     name = re.sub(r"[^A-Za-z0-9._-]", "_", name).strip("_")
     if name.lower().endswith(".pdf"):
         name = name[:-4]
-    # Se recorta el nombre, no la extensión, para no perder el sufijo .pdf.
+    # Truncate the name, not the extension, so the .pdf suffix is kept.
     stem = name[:100].strip("_") or "document"
 
-    # Prefijo corto derivado de la URL para evitar colisiones entre archivos homónimos.
+    # Short URL-derived prefix to avoid collisions between same-named files.
     digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
     return f"{digest}_{stem}.pdf"
 
 
 def download_pdf_resources(resources: list[dict], download_dir: Path) -> list[dict]:
     """
-    Descarga solo los recursos que son realmente PDF (confirmado por Content-Type o cabecera %PDF).
-    Si un enlace no es PDF se deja sin descargar y se conserva únicamente su URL directa.
+    Download only resources that are really PDFs (confirmed by Content-Type or %PDF header).
+    If a link is not a PDF it is left undownloaded and only its direct URL is kept.
     """
     download_dir.mkdir(parents=True, exist_ok=True)
     candidates = [r for r in resources if r["resource_type"] in ("pdf_file", "maybe_pdf")]
-    print(f"   Candidatos a PDF: {len(candidates)} de {len(resources)} enlaces únicos\n")
+    print(f"   PDF candidates: {len(candidates)} of {len(resources)} unique links\n")
 
     for n, resource in enumerate(candidates, start=1):
         url = resource["url"]
@@ -221,7 +221,7 @@ def download_pdf_resources(resources: list[dict], download_dir: Path) -> list[di
         if existing:
             resource["local_file"] = str(existing.relative_to(PROJECT_ROOT))
             resource["resource_type"] = "pdf_file"
-            print(f"  [{n:>3}/{len(candidates)}] [ya existe] {existing.name}")
+            print(f"  [{n:>3}/{len(candidates)}] [already exists] {existing.name}")
             continue
 
         try:
@@ -233,23 +233,23 @@ def download_pdf_resources(resources: list[dict], download_dir: Path) -> list[di
 
             is_pdf = payload[:5] == b"%PDF-" or "application/pdf" in content_type
             if not is_pdf:
-                # No es un PDF: se queda como enlace directo para que el RAG lo devuelva.
+                # Not a PDF: keep it as a direct link so the RAG can return it.
                 resource["resource_type"] = "webpage"
-                resource["link_only_reason"] = f"no es PDF (Content-Type: {content_type or 'desconocido'})"
-                print(f"  [{n:>3}/{len(candidates)}] [solo enlace] {url[:80]} ({content_type or 'sin tipo'})")
+                resource["link_only_reason"] = f"not a PDF (Content-Type: {content_type or 'unknown'})"
+                print(f"  [{n:>3}/{len(candidates)}] [link only] {url[:80]} ({content_type or 'no type'})")
                 continue
 
             local_path = download_dir / filename
             local_path.write_bytes(payload)
             resource["local_file"] = str(local_path.relative_to(PROJECT_ROOT))
             resource["resource_type"] = "pdf_file"
-            print(f"  [{n:>3}/{len(candidates)}] [descargado] {filename} ({len(payload) / 1024:.0f} KB)")
+            print(f"  [{n:>3}/{len(candidates)}] [downloaded] {filename} ({len(payload) / 1024:.0f} KB)")
 
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
-            # Enlace inaccesible: se marca para que el chatbot no lo ofrezca como descarga válida.
+            # Unreachable link: mark it so the chatbot does not offer it as a valid download.
             resource["resource_type"] = "unresolved_link"
-            resource["link_only_reason"] = f"descarga fallida: {e}"
-            print(f"  [{n:>3}/{len(candidates)}] [!] Error descargando {url[:80]}: {e}")
+            resource["link_only_reason"] = f"download failed: {e}"
+            print(f"  [{n:>3}/{len(candidates)}] [!] Error downloading {url[:80]}: {e}")
 
         time.sleep(DELAY_BETWEEN_DOWNLOADS)
 
@@ -258,11 +258,11 @@ def download_pdf_resources(resources: list[dict], download_dir: Path) -> list[di
 
 def translate_row_context(topic: str) -> str:
     """
-    Normaliza a inglés una fila de contexto, traduciendo cada fragmento por separado.
+    Normalize a context row to English by translating each fragment separately.
 
-    El idioma se detecta sobre la fila completa, que da mucha más señal que un fragmento
-    aislado, pero la traducción va fragmento a fragmento para que el separador `|` no pase
-    por el modelo: el de español lo convierte en el número 124 y corrompe el texto.
+    Language is detected on the full row, which gives much more signal than an isolated
+    fragment, but translation runs fragment by fragment so the `|` separator never reaches
+    the model: the Spanish model turns it into the number 124 and corrupts the text.
     """
     lang, confidence = detect_language(topic)
     if lang not in SUPPORTED_SOURCES:
@@ -278,9 +278,9 @@ def translate_row_context(topic: str) -> str:
 def build_rag_chunks_with_links(resources: list[dict], parse_downloaded_pdfs: bool = True,
                                 translate: bool = True) -> list[dict]:
     """
-    Construye los documentos/chunks listos para indexar en la base de datos vectorial.
-    Cada chunk incluye el enlace directo en el texto y en los metadatos para que el LLM
-    pueda proporcionarlo en el chat. Todo el texto indexado se normaliza a inglés.
+    Build documents/chunks ready to index in the vector store.
+    Each chunk includes the direct link in the text and metadata so the LLM can provide it
+    in chat. All indexed text is normalized to English.
     """
     if parse_downloaded_pdfs:
         TEXT_DIR.mkdir(parents=True, exist_ok=True)
@@ -309,16 +309,16 @@ def build_rag_chunks_with_links(resources: list[dict], parse_downloaded_pdfs: bo
                         full_text = result["text"]
                         if result["translated"]:
                             doc_language = result["original_language"]
-                    # extracted_text/ guarda el texto ya en inglés. No se incrusta aquí:
-                    # lo trocea pwr_corpus_chunker.py, porque un PDF entero en un solo chunk
-                    # excede la ventana del modelo de embeddings y arrolla a los demás.
+                    # extracted_text/ stores the text already in English. It is not embedded here:
+                    # pwr_corpus_chunker.py chunks it, because a whole PDF in one chunk
+                    # exceeds the embedding model window and overwhelms other chunks.
                     text_path = TEXT_DIR / (Path(local_pdf).stem + ".txt")
                     text_path.write_text(full_text, encoding="utf-8")
                     text_file = str(text_path.relative_to(PROJECT_ROOT))
             except Exception as e:
-                print(f"  [!] No se pudo extraer texto de {local_pdf}: {e}")
+                print(f"  [!] Could not extract text from {local_pdf}: {e}")
 
-        # Ficha breve del recurso: lo que hace falta para que el chatbot entregue el enlace.
+        # Short resource card: enough for the chatbot to deliver the link.
         chunk_text = (
             f"Topic / Section: {topic}\n"
             f"Resource Type: {res_type}\n"
@@ -348,8 +348,8 @@ def build_rag_chunks_with_links(resources: list[dict], parse_downloaded_pdfs: bo
 
 def export_to_markdown_and_json(rag_docs: list[dict], out_folder: Path = OUTPUT_DIR):
     """
-    Guarda el resultado tanto en JSON (para LangChain / LlamaIndex / Chroma / Qdrant)
-    como en Markdown enriquecido con enlaces clicables.
+    Save the result both as JSON (for LangChain / LlamaIndex / Chroma / Qdrant)
+    and as Markdown enriched with clickable links.
     """
     out_folder.mkdir(parents=True, exist_ok=True)
     json_path = out_folder / "pwr_rag_chunks.json"
@@ -358,7 +358,7 @@ def export_to_markdown_and_json(rag_docs: list[dict], out_folder: Path = OUTPUT_
 
     json_path.write_text(json.dumps(rag_docs, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Índice ligero de enlaces (sin el texto de los PDFs) para consultas rápidas del chatbot.
+    # Lightweight link index (without PDF body text) for fast chatbot lookups.
     links_index = [doc["metadata"] for doc in rag_docs]
     links_path.write_text(json.dumps(links_index, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -379,16 +379,16 @@ def export_to_markdown_and_json(rag_docs: list[dict], out_folder: Path = OUTPUT_
                     f.write(f"- **Local file**: `{meta['downloaded_file']}`\n")
                 f.write(f"- **Mentioned in**: {', '.join(meta['mentioned_in'])}\n\n")
 
-    print(f"\n[OK] Dataset JSON guardado en: {json_path}")
-    print(f"[OK] Índice de enlaces guardado en: {links_path}")
-    print(f"[OK] Documento Markdown con enlaces guardado en: {md_path}")
+    print(f"\n[OK] Dataset JSON saved to: {json_path}")
+    print(f"[OK] Link index saved to: {links_path}")
+    print(f"[OK] Markdown document with links saved to: {md_path}")
 
 
 def normalize_source_documents(documents_dir: Path) -> list[dict]:
     """
-    Traduce al inglés el texto de los PDFs fuente que están en polaco o español.
-    El resultado se guarda en rag_dataset/source_text_en/ para que el corpus completo
-    pueda indexarse en un solo idioma.
+    Translate source PDF text that is in Polish or Spanish into English.
+    Results are stored in rag_dataset/source_text_en/ so the full corpus can be indexed
+    in a single language.
     """
     SOURCE_TEXT_DIR.mkdir(parents=True, exist_ok=True)
     report = []
@@ -398,7 +398,7 @@ def normalize_source_documents(documents_dir: Path) -> list[dict]:
             reader = pypdf.PdfReader(str(pdf_path))
             raw_text = "\n".join(p.extract_text() or "" for p in reader.pages).strip()
         except Exception as e:
-            print(f"  [!] No se pudo leer {pdf_path.name}: {e}")
+            print(f"  [!] Could not read {pdf_path.name}: {e}")
             continue
         if not raw_text:
             continue
@@ -419,10 +419,10 @@ def normalize_source_documents(documents_dir: Path) -> list[dict]:
     if report:
         (OUTPUT_DIR / "translated_sources.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"  -> {len(report)} documentos fuente traducidos "
+        print(f"  -> {len(report)} source documents translated "
               f"({SOURCE_TEXT_DIR.relative_to(PROJECT_ROOT)})")
     else:
-        print("  Todos los PDFs fuente ya estaban en inglés.")
+        print("  All source PDFs were already in English.")
 
     return report
 
@@ -430,40 +430,40 @@ def normalize_source_documents(documents_dir: Path) -> list[dict]:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--documents-dir", type=Path, default=DOCUMENTS_DIR,
-                        help="Carpeta con los PDFs de origen.")
+                        help="Folder with the source PDFs.")
     parser.add_argument("--no-download", action="store_true",
-                        help="Solo extraer enlaces, sin descargar los PDFs anidados.")
+                        help="Only extract links, without downloading nested PDFs.")
     parser.add_argument("--no-parse-downloaded", action="store_true",
-                        help="No indexar el texto interno de los PDFs descargados (solo el enlace).")
+                        help="Do not index the body text of downloaded PDFs (link only).")
     parser.add_argument("--no-translate", action="store_true",
-                        help="No normalizar el texto a inglés (deja el polaco/español tal cual).")
+                        help="Do not normalize text to English (leave Polish/Spanish as-is).")
     args = parser.parse_args()
 
     if not args.documents_dir.is_dir():
-        print(f"No se encontró la carpeta de documentos: {args.documents_dir}")
+        print(f"Documents folder not found: {args.documents_dir}")
         return
 
-    print(f"1. Extrayendo enlaces ocultos de los PDFs en: {args.documents_dir}\n")
+    print(f"1. Extracting hidden links from PDFs in: {args.documents_dir}\n")
     items = scan_all_documents(args.documents_dir)
     resources = group_items_by_url(items)
-    print(f"\n   Total: {len(items)} enlaces incrustados -> {len(resources)} URLs únicas\n")
+    print(f"\n   Total: {len(items)} embedded links -> {len(resources)} unique URLs\n")
 
     if args.no_download:
-        print("2. Descarga desactivada (--no-download): todos los recursos quedan como enlace.\n")
+        print("2. Download disabled (--no-download): all resources remain as links.\n")
         for resource in resources:
             resource["local_file"] = None
     else:
-        print("2. Descargando únicamente los recursos que son PDF...")
+        print("2. Downloading only resources that are PDFs...")
         resources = download_pdf_resources(resources, DOWNLOAD_DIR)
 
-    print("\n3. Generando estructura de chunks (normalizados a inglés) para el RAG...")
+    print("\n3. Building chunk structure (normalized to English) for the RAG...")
     rag_docs = build_rag_chunks_with_links(resources,
                                            parse_downloaded_pdfs=not args.no_parse_downloaded,
                                            translate=not args.no_translate)
     export_to_markdown_and_json(rag_docs)
 
     if not args.no_translate:
-        print("\n4. Normalizando a inglés los PDFs fuente que no están en inglés...")
+        print("\n4. Normalizing non-English source PDFs to English...")
         normalize_source_documents(args.documents_dir)
 
     counts: dict[str, int] = {}
@@ -471,11 +471,11 @@ def main():
         counts[doc["metadata"]["resource_type"]] = counts.get(doc["metadata"]["resource_type"], 0) + 1
     downloaded = sum(1 for doc in rag_docs if doc["metadata"]["downloaded_file"])
     translated = sum(1 for doc in rag_docs if doc["metadata"]["original_language"] != "en")
-    print("\n--- Resumen ---")
+    print("\n--- Summary ---")
     for res_type, count in sorted(counts.items(), key=lambda kv: -kv[1]):
         print(f"  {res_type:<12} {count}")
-    print(f"  PDFs descargados en {DOWNLOAD_DIR.relative_to(PROJECT_ROOT)}: {downloaded}")
-    print(f"  Documentos traducidos al inglés: {translated}")
+    print(f"  PDFs downloaded in {DOWNLOAD_DIR.relative_to(PROJECT_ROOT)}: {downloaded}")
+    print(f"  Documents translated to English: {translated}")
 
 
 if __name__ == "__main__":
