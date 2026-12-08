@@ -1,0 +1,27 @@
+[
+  {
+    "source_pdf": "Communication for students.pdf",
+    "original_language": "pl",
+    "english_text_file": "rag_dataset\\source_text_en\\Communication for students.en.txt"
+  },
+  {
+    "source_pdf": "Días festivos y días libres _ Centro de Relaciones Nacionales e Internacionales.pdf",
+    "original_language": "es",
+    "english_text_file": "rag_dataset\\source_text_en\\Días festivos y días libres _ Centro de Relaciones Nacionales e Internacionales.en.txt"
+  },
+  {
+    "source_pdf": "Facultad de Arquitectura _ Departamento de Apoyo a las Actividades Estudiantiles.pdf",
+    "original_language": "es",
+    "english_text_file": "rag_dataset\\source_text_en\\Facultad de Arquitectura _ Departamento de Apoyo a las Actividades Estudiantiles.en.txt"
+  },
+  {
+    "source_pdf": "Koła naukowe _ Dział Wsparcia Aktywności Studenckiej.pdf",
+    "original_language": "pl",
+    "english_text_file": "rag_dataset\\source_text_en\\Koła naukowe _ Dział Wsparcia Aktywności Studenckiej.en.txt"
+  },
+  {
+    "source_pdf": "Most important emergency numbers in Wrocław.pdf",
+    "original_language": "pl",
+    "english_text_file": "rag_dataset\\source_text_en\\Most important emergency numbers in Wrocław.en.txt"
+  }
+]

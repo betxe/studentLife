@@ -1,0 +1,256 @@
+IEEE Title List
+Publication 
+Acronym Publication Title Open Access Type ISSN eISSN Index Journal Impact Factor (JIF)* 5-Year Impact Factor* Quartile (JIF) JCI Eigenfactor Article Influence Score (AIS)
+ACCESS IEEE Access Full Open Access 2169-3536 2169-3536 SCIE 3.9 4.1 Q2 0.89 0.32872 0.685
+DD IEEE Data Descriptions  NEW for 2024! Full Open Access N/A 2995-4274 N/A N/A N/A N/A N/A N/A N/A
+JISPIN IEEE Journal of Indoor and Seamless Positioning and Navigation Full Open Access N/A 2832-7322 N/A N/A N/A N/A N/A N/A N/A
+JMW IEEE Journal of Microwaves Full Open Access N/A 2692-8388 N/A N/A N/A N/A N/A N/A N/A
+JSAS IEEE Journal of Selected Areas in Sensors  NEW for 2024! Full Open Access N/A 2836-2071 N/A N/A N/A N/A N/A N/A N/A
+JSTARS IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing Full Open Access 1939-1404 2151-1535 SCIE 5.5 5.5 Q1 1.13 0.02475 1.009
+JEDS IEEE Journal of the Electron Devices Society Full Open Access 2168-6734 2168-6734 SCIE 2.3 2.6 Q3 0.61 0.00408 0.565
+JTEHM IEEE Journal of Translational Engineering in Health and Medicine Full Open Access 2168-2372 2168-2372 SCIE 3.4 3.6 Q3 0.66 0.00147 0.65
+JXCDC IEEE Journal on Exploratory Solid-State Computational Devices and Circuits Full Open Access 2329-9231 2329-9231 ESCI 2.4 2.6 N/A 0.59 0.00059 0.705
+OAJPE IEEE Open Access Journal of Power and Energy Full Open Access N/A 2687-7910 ESCI 3.8 3.8 N/A 0.52 0.00085 1.113
+OJAP IEEE Open Journal of Antennas and Propagation Full Open Access N/A 2637-6431 ESCI 4 4 N/A 0.74 0.00129 1.029
+OJCAS IEEE Open Journal of Circuits and Systems Full Open Access N/A 2644-1225 ESCI 2.6 2.6 N/A 0.43 0.00033 0.561
+OJ-CSS IEEE Open Journal of Control Systems Full Open Access N/A 2694-085X N/A N/A N/A N/A N/A N/A N/A
+OJEMB IEEE Open Journal of Engineering in Medicine and Biology Full Open Access N/A 2644-1276 ESCI 5.8 5.8 N/A 1.08 0.00077 1.348
+OJIA IEEE Open Journal of Industry Applications Full Open Access N/A 2644-1241 N/A N/A N/A N/A N/A N/A N/A
+OJIM IEEE Open Journal of Instrumentation and Measurement Full Open Access N/A 2768-7236 N/A N/A N/A N/A N/A N/A N/A
+OJITS IEEE Open Journal of Intelligent Transportation Systems Full Open Access N/A 2687-7813 ESCI 2.6 2.6 N/A 0.48 0.00019 0.418
+OJNANO IEEE Open Journal of Nanotechnology Full Open Access N/A 2644-1292 ESCI 1.7 1.7 N/A 0.3 0.0001 0.277
+OJPEL IEEE Open Journal of Power Electronics Full Open Access N/A 2644-1314 ESCI 5.8 5.8 N/A 0.84 0.00078 1.341
+OJSP IEEE Open Journal of Signal Processing Full Open Access N/A 2644-1322 ESCI 2.8 2.8 N/A 0.50 0.00045 1.003
+OJSE IEEE Open Journal of Systems Engineering Full Open Access N/A 2771-9987 N/A N/A N/A N/A N/A N/A N/A
+OJCOMS IEEE Open Journal of the Communications Society Full Open Access N/A 2644-125X ESCI 7.9 7.9 N/A 1.48 0.00525 2.299
+OJCS IEEE Open Journal of the Computer Society Full Open Access N/A 2644-1268 ESCI 5.9 5.9 N/A 0.94 0.00048 1.144
+OJIES IEEE Open Journal of the Industrial Electronics Society Full Open Access N/A 2644-1284 ESCI 5.2 8.5 N/A 1.29 0.00177 2.871
+OJSSCS IEEE Open Journal of the Solid-State Circuits Society Full Open Access N/A 2644-1349 N/A N/A N/A N/A N/A N/A N/A
+OJUFFC IEEE Open Journal of Ultrasonics, Ferroelectrics, and Frequency Control Full Open Access N/A 2694-0884 N/A N/A N/A N/A N/A N/A N/A
+OJVT IEEE Open Journal of Vehicular Technology Full Open Access N/A 2644-1330 ESCI 6.4 6.4 N/A 1.10 0.00075 1.827
+OJID IEEE Open Journal on Immersive Displays  NEW for 2024! Full Open Access N/A 2836-211X N/A N/A N/A N/A N/A N/A N/A
+JPHOT IEEE Photonics Journal Full Open Access 1943-0647 1943-0655 SCIE 2.4 2.5 Q3 0.54 0.01186 0.488
+JSR IEEE Sensors Reviews  NEW for 2024! Full Open Access N/A 2995-7478 N/A N/A N/A N/A N/A N/A N/A
+LSMC IEEE Systems, Man, and Cybernetics Letters  NEW for 2024! Full Open Access N/A 2836-628X N/A N/A N/A N/A N/A N/A N/A
+TMLCN IEEE Transactions on Machine Learning in Communications and Networking Full Open Access N/A 2831-316X N/A N/A N/A N/A N/A N/A N/A
+TNSRE IEEE Transactions on Neural Systems and Rehabilitation Engineering Full Open Access 1534-4320 1558-0210 SCIE 4.9 5.5 Q1 1.62 0.01322 1.125
+TP IEEE Transactions on Privacy  NEW for 2024! Full Open Access N/A 2836-208X N/A N/A N/A N/A N/A N/A N/A
+TQE IEEE Transactions on Quantum Engineering Full Open Access N/A 2689-1808 N/A N/A N/A N/A N/A N/A N/A
+MC Computer Hybrid Open Access 0018-9162 1558-0814 SCIE 2.2 4.5 Q3 0.52 0.00416 0.890
+MCSE Computing in Science & Engineering Hybrid Open Access 1521-9615 1558-366X SCIE 2.1 2.5 Q4 0.43 0.00150 0.659
+MAHC IEEE Annals of the History of Computing Hybrid Open Access 1058-6180 1934-1547 SCIE 0.7 0.6 Q2 0.20 0.00017 0.223
+MAP IEEE Antennas and Propagation Magazine Hybrid Open Access 1045-9243 1558-4143 SCIE 3.5 3.8 Q2 0.76 0.00296 1.082
+LAWP IEEE Antennas and Wireless Propagation Letters Hybrid Open Access 1536-1225 1548-5757 SCIE 4.2 4.7 Q2 0.98 0.03061 1.193
+MBITS IEEE BITS the Information Theory Magazine Hybrid Open Access 2692-4080 2692-4110 N/A N/A N/A N/A N/A N/A N/A
+CJECE IEEE Canadian Journal of Electrical and Computer Engineering Hybrid Open Access N/A 2694-1783 SCIE 2.0 2.0 Q3 0.32 0.00009 0.294
+LCOMM IEEE Communications Letters Hybrid Open Access 1089-7798 1558-2558 SCIE 4.1 3.6 Q2 0.95 0.02931 0.992
+MCOM IEEE Communications Magazine Hybrid Open Access 0163-6804 1558-1896 SCIE 11.2 11.2 Q1 2.34 0.03093 2.991
+MCOMSTD IEEE Communications Standards Magazine Hybrid Open Access 2471-2825 2471-2833 N/A N/A N/A N/A N/A N/A N/A
+COMST IEEE Communications Surveys & Tutorials Hybrid Open Access N/A 1553-877X SCIE 35.6 35.8 Q1 8.72 0.03947 8.543
+LCA IEEE Computer Architecture Letters Hybrid Open Access 1556-6056 1556-6064 SCIE 2.3 1.9 Q3 0.43 0.00077 0.383
+MCG IEEE Computer Graphics and Applications Hybrid Open Access 0272-1716 1558-1756 SCIE 1.8 2.3 Q3 0.49 0.00133 0.556
+LCSYS IEEE Control Systems Letters Hybrid Open Access N/A 2475-1456 ESCI 3.0 3.0 N/A 0.66 0.00989 1.202
+MEI IEEE Electrical Insulation Magazine Hybrid Open Access 0883-7554 1558-4402 SCIE 2.9 3.1 Q2 0.65 0.00059 0.569
+LED IEEE Electron Device Letters Hybrid Open Access 0741-3106 1558-0563 SCIE 4.9 4.8 Q2 1.23 0.01872 0.977
+MED IEEE Electron Devices Magazine Hybrid Open Access 2832-7683 2832-7691 N/A N/A N/A N/A N/A N/A N/A
+LES IEEE Embedded Systems Letters Hybrid Open Access 1943-0663 1943-0671 SCIE 1.6 1.6 Q3 0.41 0.00049 0.314
+EMR IEEE Engineering Management Review Hybrid Open Access 0360-8581 1937-4178 N/A N/A N/A N/A N/A N/A N/A
+JFLEX IEEE Flexible Electronics Hybrid Open Access N/A 2768-167X N/A N/A N/A N/A N/A N/A N/A
+LGRS IEEE Geoscience and Remote Sensing Letters Hybrid Open Access 1545-598X 1558-0571 SCIE 4.8 5.5 Q1 1.15 0.02371 1.032
+MIAS IEEE Industry Applications Magazine Hybrid Open Access 1077-2618 1558-0598 SCIE 0.8 1.1 Q4 0.14 0.00047 0.254
+IEEE Title List
+Publication 
+Acronym Publication Title Open Access Type ISSN eISSN Index Journal Impact Factor (JIF)* 5-Year Impact Factor* Quartile (JIF) JCI Eigenfactor Article Influence Score (AIS)
+MIM IEEE Instrumentation & Measurement Magazine Hybrid Open Access 1094-6969 1941-0123 SCIE 2.1 2.0 Q3 0.49 0.00065 0.251
+MIS IEEE Intelligent Systems Hybrid Open Access 1541-1672 1941-1294 SCIE 6.4 5.8 Q1 1.39 0.00270 1.188
+MIC IEEE Internet Computing Hybrid Open Access 1089-7801 1941-0131 SCIE 3.2 4.3 Q2 0.96 0.00181 0.901
+JIOT IEEE Internet of Things Journal Hybrid Open Access 2327-4662 2327-4662 SCIE 10.6 11.1 Q1 2.61 0.07186 2.081
+IOTM IEEE Internet of Things Magazine Hybrid Open Access 2576-3180 2576-3199 N/A N/A N/A N/A N/A N/A N/A
+JBHI IEEE Journal of Biomedical and Health Informatics Hybrid Open Access 2168-2194 2168-2208 SCIE 7.7 7.7 Q1 1.76 0.01732 1.420
+JERM IEEE Journal of Electromagnetics, RF and Microwaves in Medicine and Biology Hybrid Open Access 2469-7257 2469-7249 ESCI 3.2 3.2 N/A 0.83 0.00118 0.706
+JESTIE IEEE Journal of Emerging and Selected Topics in Industrial Electronics Hybrid Open Access 2687-9735 2687-9743 N/A N/A N/A N/A N/A N/A N/A
+JESTPE IEEE Journal of Emerging and Selected Topics in Power Electronics Hybrid Open Access 2168-6777 2168-6785 SCIE 5.5 5.9 Q1 1.50 0.02400 1.790
+JOE IEEE Journal of Oceanic Engineering Hybrid Open Access 0364-9059 1558-1691 SCIE 4.1 4.2 Q1 1.17 0.00403 0.851
+JPHOTOV IEEE Journal of Photovoltaics Hybrid Open Access 2156-3381 2156-3403 SCIE 3.0 3.4 Q2 0.67 0.00771 0.720
+JQE IEEE Journal of Quantum Electronics Hybrid Open Access 0018-9197 1558-1713 SCIE 2.5 2.4 Q3 0.63 0.00202 0.527
+JRFID IEEE Journal of Radio Frequency Identification Hybrid Open Access N/A 2469-7281 ESCI 3.1 3.0 N/A 0.65 0.00092 0.558
+JSTQE IEEE Journal of Selected Topics in Quantum Electronics Hybrid Open Access 1077-260X 1558-4542 SCIE 4.9 4.6 Q1 1.31 0.00954 1.047
+JSTSP IEEE Journal of Selected Topics in Signal Processing Hybrid Open Access 1932-4553 1941-0484 SCIE 7.5 8.6 Q1 1.95 0.01201 2.621
+JSSC IEEE Journal of Solid-State Circuits Hybrid Open Access 0018-9200 1558-173X SCIE 5.4 6.2 Q1 1.38 0.01939 1.429
+JETCAS IEEE Journal on Emerging and Selected Topics in Circuits and Systems Hybrid Open Access 2156-3357 2156-3365 SCIE 4.6 5.2 Q2 1.32 0.00368 1.411
+JMASS IEEE Journal on Miniaturization for Air and Space Systems Hybrid Open Access N/A 2576-3164 N/A N/A N/A N/A N/A N/A N/A
+JMMCT IEEE Journal on Multiscale and Multiphysics Computational Techniques Hybrid Open Access N/A 2379-8793 ESCI 2.3 2.0 N/A 0.48 0.00074 0.564
+JSAC IEEE Journal on Selected Areas in Communications Hybrid Open Access 0733-8716 1558-0008 SCIE 16.4 13.8 Q1 3.56 0.03962 4.236
+JSAIT IEEE Journal on Selected Areas in Information Theory Hybrid Open Access N/A 2641-8770 N/A N/A N/A N/A N/A N/A N/A
+LEMCPA IEEE Letters on Electromagnetic Compatibility Practice and Applications Hybrid Open Access N/A 2637-6423 ESCI 0.9 0.9 N/A 0.19 0.00012 0.197
+LMAG IEEE Magnetics Letters Hybrid Open Access 1949-307X 1949-3088 SCIE 1.2 1.3 Q4 0.29 0.00104 0.306
+MM IEEE Micro Hybrid Open Access 0272-1732 1937-4143 SCIE 3.6 5.2 Q2 0.76 0.00288 1.220
+LMWT IEEE Microwave and Wireless Technology Letters Hybrid Open Access 1531-1309 1558-1764 SCIE 3.0 2.9 Q2 0.76 0.01093 0.714
+MMUL IEEE MultiMedia Hybrid Open Access 1070-986X 1941-0166 SCIE 3.2 4.1 Q2 0.73 0.00122 0.921
+MNET IEEE Network Hybrid Open Access 0890-8044 1558-156X SCIE 9.3 9.8 Q1 2.28 0.01847 2.447
+LNET IEEE Networking Letters Hybrid Open Access N/A 2576-3156 N/A N/A N/A N/A N/A N/A N/A
+MPRV IEEE Pervasive Computing Hybrid Open Access 1536-1268 1558-2590 SCIE 1.6 4.2 Q4 0.40 0.00104 0.780
+LPT IEEE Photonics Technology Letters Hybrid Open Access 1041-1135 1941-0174 SCIE 2.6 2.4 Q3 0.65 0.01049 0.514
+MRL IEEE Reliability Magazine  NEW for 2024! Hybrid Open Access N/A 2641-8819 N/A N/A N/A N/A N/A N/A N/A
+RBME IEEE Reviews in Biomedical Engineering Hybrid Open Access 1937-3333 1941-1189 SCIE 17.6 N/A Q1 2.78 0.00244 N/A
+IEEERITA IEEE Revista Iberoamericana de Technologias del Aprendizaje Hybrid Open Access N/A 1932-8540 ESCI 1.9 1.6 N/A 0.36 0.00029 0.207
+MRA IEEE Robotics & Automation Magazine Hybrid Open Access 1070-9932 1558-223X SCIE 5.7 6.4 Q1 1.04 0.00236 1.390
+RAP IEEE Robotics and Automation Practice  NEW for 2024! Hybrid Open Access N/A 2995-4304 N/A N/A N/A N/A N/A N/A N/A
+LRA IEEE Robotics and Automation Letters Hybrid Open Access 2377-3766 2377-3766 SCIE 5.2 5.9 Q2 1.23 0.03576 1.209
+MSEC IEEE Security & Privacy Hybrid Open Access 1540-7993 1558-4046 SCIE 1.9 3.3 Q3 0.59 0.00162 0.730
+JSEN IEEE Sensors Journal Hybrid Open Access 1530-437X 1558-1748 SCIE 4.3 4.3 Q1 1.01 0.04778 0.691
+LSENS IEEE Sensors Letters Hybrid Open Access 2475-1472 2475-1472 ESCI 2.8 2.5 N/A 0.49 0.00271 0.477
+LSP IEEE Signal Processing Letters Hybrid Open Access 1070-9908 1558-2361 SCIE 3.9 4.0 Q2 0.86 0.01834 1.047
+MS IEEE Software Hybrid Open Access 0740-7459 1937-4194 SCIE 3.3 4.2 Q2 0.81 0.00219 0.760
+LSSC IEEE Solid-State Circuits Letters Hybrid Open Access N/A 2573-9603 ESCI 2.7 3.0 N/A 0.38 0.00296 1.070
+SPEC IEEE Spectrum Hybrid Open Access 0018-9235 1939-9340 SCIE 3.1 3.6 Q2 0.39 0.00205 0.951
+JSYST IEEE Systems Journal Hybrid Open Access 1932-8184 1937-9234 SCIE 4.4 4.3 Q2 1.17 0.01977 0.885
+TAES IEEE Transactions on Aerospace and Electronic Systems Hybrid Open Access 0018-9251 1557-9603 SCIE 4.4 4.6 Q1 1.22 0.01323 1.042
+TAFFC IEEE Transactions on Affective Computing Hybrid Open Access 1949-3045 1949-3045 SCIE 11.2 11.9 Q1 1.88 0.00538 2.270
+TAFE IEEE Transactions on AgriFood Electronics Hybrid Open Access N/A 2771-9529 N/A N/A N/A N/A N/A N/A N/A
+TAP IEEE Transactions on Antennas and Propagation Hybrid Open Access 0018-926X 1558-2221 SCIE 5.7 6.0 Q1 1.33 0.04830 1.242
+TASC IEEE Transactions on Applied Superconductivity Hybrid Open Access 1051-8223 1558-2515 SCIE 1.8 1.7 Q3 0.39 0.01104 0.333
+TAI IEEE Transactions on Artificial Intelligence Hybrid Open Access N/A 2691-4581 N/A N/A N/A N/A N/A N/A N/A
+TAC IEEE Transactions on Automatic Control Hybrid Open Access 0018-9286 1558-2523 SCIE 6.8 7.5 Q1 1.58 0.06281 2.628
+TASE IEEE Transactions on Automation Science and Engineering Hybrid Open Access 1545-5955 1558-3783 SCIE 5.6 5.9 Q2 1.16 0.01123 1.253
+TBD IEEE Transactions on Big Data Hybrid Open Access 2332-7790 2332-7790 SCIE 7.2 5.9 Q1 2.45 0.00336 1.339
+TBCAS IEEE Transactions on Biomedical Circuits and Systems Hybrid Open Access 1932-4545 1940-9990 SCIE 5.1 5.3 Q1 1.10 0.00663 1.170
+TBME IEEE Transactions on Biomedical Engineering Hybrid Open Access 0018-9294 1558-2531 SCIE 4.6 5.3 Q2 1.07 0.01692 1.186
+TBIOM IEEE Transactions on Biometrics, Behavior, and Identity Science Hybrid Open Access N/A 2637-6407 N/A N/A N/A N/A N/A N/A N/A
+TBC IEEE Transactions on Broadcasting Hybrid Open Access 0018-9316 1557-9611 SCIE 4.5 4.0 Q2 1.12 0.00260 0.766
+IEEE Title List
+Publication 
+Acronym Publication Title Open Access Type ISSN eISSN Index Journal Impact Factor (JIF)* 5-Year Impact Factor* Quartile (JIF) JCI Eigenfactor Article Influence Score (AIS)
+TCASAI IEEE Transactions on Circuits and Systems for Artificial Intelligence  NEW for 2024! Hybrid Open Access N/A N/A N/A N/A N/A N/A N/A N/A N/A
+TCSVT IEEE Transactions on Circuits and Systems for Video Technology Hybrid Open Access 1051-8215 1558-2205 SCIE 8.4 7.1 Q1 1.89 0.02160 1.607
+TCSI IEEE Transactions on Circuits and Systems--I: Regular Papers Hybrid Open Access 1549-8328 1558-0806 SCIE 5.1 4.5 Q1 1.19 0.02127 1.167
+TCSII IEEE Transactions on Circuits and Systems--II: Express Briefs Hybrid Open Access 1549-7747 1558-3791 SCIE 4.4 3.9 Q2 1.10 0.01965 0.876
+TCC IEEE Transactions on Cloud Computing Hybrid Open Access 2168-7161 2168-7161 SCIE 6.5 5.7 Q1 2.48 0.00411 1.025
+TCDS IEEE Transactions on Cognitive and Developmental Systems Hybrid Open Access 2379-8920 2379-8939 SCIE 5.0 4.8 Q2 1.13 0.00267 0.936
+TCCN IEEE Transactions on Cognitive Communications and Networking Hybrid Open Access 2332-7731 2332-7731 SCIE 8.6 7.7 Q1 1.80 0.00782 2.054
+TCOMM IEEE Transactions on Communications Hybrid Open Access 0090-6778 1558-0857 SCIE 8.3 6.5 Q1 1.80 0.04670 1.980
+TCPMT IEEE Transactions on Components, Packaging and Manufacturing Technology Hybrid Open Access 2156-3950 2156-3985 SCIE 2.2 2.2 Q3 0.43 0.00449 0.425
+TCI IEEE Transactions on Computational Imaging Hybrid Open Access 2573-0436 2333-9403 SCIE 5.4 5.7 Q1 1.08 0.00697 1.894
+TCSS IEEE Transactions on Computational Social Systems Hybrid Open Access 2329-924X 2329-924X SCIE 5.0 5.2 Q1 0.97 0.00472 0.889
+TCAD IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems Hybrid Open Access 0278-0070 1937-4151 SCIE 2.9 3.0 Q2 0.68 0.00613 0.553
+TC IEEE Transactions on Computers Hybrid Open Access 0018-9340 1557-9956 SCIE 3.7 3.3 Q2 0.81 0.00528 0.771
+TCE IEEE Transactions on Consumer Electronics Hybrid Open Access 0098-3063 1558-4127 SCIE 4.3 3.9 Q2 1.07 0.00158 0.698
+TCNS IEEE Transactions on Control of Network Systems Hybrid Open Access 2325-5870 2372-2533 SCIE 4.2 4.7 Q2 0.91 0.01259 1.984
+TCST IEEE Transactions on Control Systems Technology Hybrid Open Access 1063-6536 1558-0865 SCIE 4.8 5.5 Q2 1.23 0.01626 1.455
+TCYB IEEE Transactions on Cybernetics Hybrid Open Access 2168-2267 2168-2275 SCIE 11.8 12.2 Q1 2.38 0.07505 3.111
+TDSC IEEE Transactions on Dependable and Secure Computing Hybrid Open Access 1545-5971 1941-0018 SCIE 7.3 7.2 Q1 2.23 0.00664 1.470
+TDMR IEEE Transactions on Device and Materials Reliability Hybrid Open Access 1530-4388 1558-2574 SCIE 2.0 2.0 Q3 0.46 0.00157 0.398
+TDEI IEEE Transactions on Dielectrics and Electrical Insulation Hybrid Open Access 1070-9878 1558-4135 SCIE 3.1 3.2 Q2 0.62 0.00638 0.474
+TE IEEE Transactions on Education Hybrid Open Access 0018-9359 1557-9638 SCIE 2.6 2.9 Q3 0.99 0.00092 0.453
+TEMC IEEE Transactions on Electromagnetic Compatibility Hybrid Open Access 0018-9375 1558-187X SCIE 2.1 2.1 Q3 0.54 0.00487 0.417
+TED IEEE Transactions on Electron Devices Hybrid Open Access 0018-9383 1557-9646 SCIE 3.1 3.1 Q2 0.73 0.02222 0.579
+TETCI IEEE Transactions on Emerging Topics in Computational Intelligence Hybrid Open Access 2471-285X 2471-285X SCIE 5.3 6.1 Q2 0.99 0.00370 1.306
+TETC IEEE Transactions on Emerging Topics in Computing Hybrid Open Access 2168-6750 2168-6750 SCIE 5.9 5.3 Q1 2.29 0.00362 1.052
+TEC IEEE Transactions on Energy Conversion Hybrid Open Access 0885-8969 1558-0059 SCIE 4.9 5.4 Q2 1.02 0.01451 1.437
+TEMPR IEEE Transactions on Energy Markets, Policy and Regulation Hybrid Open Access N/A 2771-9626 N/A N/A N/A N/A N/A N/A N/A
+TEM IEEE Transactions on Engineering Management Hybrid Open Access 0018-9391 1558-0040 SCIE 5.8 5.8 Q2 1.29 0.00533 0.857
+TEVC IEEE Transactions on Evolutionary Computation Hybrid Open Access 1089-778X 1941-0026 SCIE 14.3 17.4 Q1 3.29 0.01290 4.031
+TFR IEEE Transactions on Field Robotics  NEW for 2024! Hybrid Open Access N/A 2996-6647 N/A N/A N/A N/A N/A N/A N/A
+TFUZZ IEEE Transactions on Fuzzy Systems Hybrid Open Access 1063-6706 1941-0034 SCIE 11.9 11.3 Q1 3.10 0.02709 2.448
+TG IEEE Transactions on Games Hybrid Open Access 2475-1502 2475-1510 SCIE 2.3 2.8 Q3 0.53 0.00053 0.411
+TGRS IEEE Transactions on Geoscience and Remote Sensing Hybrid Open Access 0196-2892 1558-0644 SCIE 8.2 8.8 Q1 1.90 0.05491 1.545
+TGCN IEEE Transactions on Green Communications and Networking Hybrid Open Access 2473-2400 2473-2400 SCIE 4.8 4.5 Q2 1.13 0.00461 1.086
+TOH IEEE Transactions on Haptics Hybrid Open Access 1939-1412 2329-4051 SCIE 2.9 3.5 Q3 0.41 0.00215 0.710
+THMS IEEE Transactions on Human-Machine Systems Hybrid Open Access 2168-2291 2168-2305 SCIE 3.6 4.4 Q2 0.54 0.00290 0.867
+TIP IEEE Transactions on Image Processing Hybrid Open Access 1057-7149 1941-0042 SCIE 10.6 13.3 Q1 2.01 0.08373 3.407
+TICPS IEEE Transactions on Industrial Cyber-Physical Systems Hybrid Open Access N/A 2832-7004 N/A N/A N/A N/A N/A N/A N/A
+TIE IEEE Transactions on Industrial Electronics Hybrid Open Access 0278-0046 1557-9948 SCIE 7.7 8.6 Q1 2.17 0.09594 2.124
+TII IEEE Transactions on Industrial Informatics Hybrid Open Access 1551-3203 1941-0050 SCIE 12.3 11.9 Q1 2.51 0.06878 2.613
+TIA IEEE Transactions on Industry Applications Hybrid Open Access 0093-9994 1939-9367 SCIE 4.4 4.6 Q2 1.31 0.03255 1.133
+TIFS IEEE Transactions on Information Forensics and Security Hybrid Open Access 1556-6013 1556-6021 SCIE 6.8 7.7 Q1 1.90 0.02208 1.837
+TIT IEEE Transactions on Information Theory Hybrid Open Access 0018-9448 1557-9654 SCIE 2.5 2.7 Q3 0.74 0.02496 1.166
+TIM IEEE Transactions on Instrumentation and Measurement Hybrid Open Access 0018-9456 1557-9662 SCIE 5.6 5.4 Q1 1.33 0.02974 0.882
+TITS IEEE Transactions on Intelligent Transportation Systems Hybrid Open Access 1524-9050 1558-0016 SCIE 8.5 9.0 Q1 2.18 0.04359 1.676
+TIV IEEE Transactions on Intelligent Vehicles Hybrid Open Access 2379-8858 2379-8904 SCIE 8.2 8.4 Q1 1.39 0.00382 1.696
+TKDE IEEE Transactions on Knowledge and Data Engineering Hybrid Open Access 1041-4347 1558-2191 SCIE 8.9 8.9 Q1 1.82 0.01804 2.057
+TLT IEEE Transactions on Learning Technologies Hybrid Open Access 1939-1382 1939-1382 SCIE 3.7 4.9 Q1 1.31 0.00176 0.806
+TMAG IEEE Transactions on Magnetics Hybrid Open Access 0018-9464 1941-0069 SCIE 2.1 2.0 Q3 0.46 0.01315 0.442
+TMAT IEEE Transactions on Materials for Electron Devices  NEW for 2024! Hybrid Open Access N/A 2993-1576 N/A N/A N/A N/A N/A N/A N/A
+TMI IEEE Transactions on Medical Imaging Hybrid Open Access 0278-0062 1558-254X SCIE 10.6 11.7 Q1 2.36 0.03384 2.658
+TMRB IEEE Transactions on Medical Robotics and Bionics Hybrid Open Access N/A 2576-3202 ESCI 3.7 3.9 N/A 0.75 0.00143 0.795
+TMTT IEEE Transactions on Microwave Theory and Techniques Hybrid Open Access 0018-9480 1557-9670 SCIE 4.3 4.5 Q2 1.11 0.02503 1.086
+TMC IEEE Transactions on Mobile Computing Hybrid Open Access 1536-1233 1558-0660 SCIE 7.9 6.5 Q1 2.02 0.01379 1.401
+TMBMC IEEE Transactions on Molecular, Biological, and Multi-Scale Communications Hybrid Open Access N/A 2332-7804 ESCI 2.2 N/A N/A 0.51 0.00042 N/A
+TMM IEEE Transactions on Multimedia Hybrid Open Access 1520-9210 1941-0077 SCIE 7.3 7.3 Q1 1.94 0.02217 1.855
+TNB IEEE Transactions on NanoBioscience Hybrid Open Access 1536-1241 1558-2639 SCIE 3.9 3.6 Q2 0.71 0.00200 0.643
+IEEE Title List
+Publication 
+Acronym Publication Title Open Access Type ISSN eISSN Index Journal Impact Factor (JIF)* 5-Year Impact Factor* Quartile (JIF) JCI Eigenfactor Article Influence Score (AIS)
+TNANO IEEE Transactions on Nanotechnology Hybrid Open Access 1536-125X 1941-0085 SCIE 2.4 2.5 Q3 0.52 0.00298 0.469
+TNSM IEEE Transactions on Network and Service Management Hybrid Open Access 1932-4537 1932-4537 SCIE 5.3 5.2 Q2 1.31 0.00721 0.951
+TNSE IEEE Transactions on Network Science and Engineering Hybrid Open Access 2327-4697 2327-4697 SCIE 6.6 6.0 Q1 2.18 0.00759 1.318
+TNNLS IEEE Transactions on Neural Networks and Learning Systems Hybrid Open Access 2162-237X 2162-2388 SCIE 10.4 11.2 Q1 2.64 0.07319 2.793
+TNS IEEE Transactions on Nuclear Science Hybrid Open Access 0018-9499 1558-1578 SCIE 1.8 1.9 Q2 0.66 0.00560 0.369
+TPDS IEEE Transactions on Parallel and Distributed Systems Hybrid Open Access 1045-9219 1558-2183 SCIE 5.3 4.4 Q1 1.35 0.00894 0.930
+TPAMI IEEE Transactions on Pattern Analysis and Machine Intelligence Hybrid Open Access 0162-8828 1939-3539 SCIE 23.6 26.7 Q1 6.76 0.07159 7.006
+TPS IEEE Transactions on Plasma Science Hybrid Open Access 0093-3813 1939-9375 SCIE 1.5 1.4 Q4 0.49 0.00761 0.308
+TPWRD IEEE Transactions on Power Delivery Hybrid Open Access 0885-8977 1937-4208 SCIE 4.4 4.9 Q2 1.18 0.01516 1.100
+TPEL IEEE Transactions on Power Electronics Hybrid Open Access 0885-8993 1941-0107 SCIE 6.7 7.2 Q1 1.79 0.07139 1.585
+TPWRS IEEE Transactions on Power Systems Hybrid Open Access 0885-8950 1558-0679 SCIE 6.6 7.7 Q1 1.71 0.04943 2.067
+TPC IEEE Transactions on Professional Communication Hybrid Open Access 0361-1434 1558-1500 SSCI 1.7 2.0 Q3 0.51 0.00046 0.425
+TRS IEEE Transactions on Radar Systems Hybrid Open Access N/A 2832-7357 N/A N/A N/A N/A N/A N/A N/A
+TRPMS IEEE Transactions on Radiation and Plasma Medical Sciences Hybrid Open Access 2469-7311 2469-7303 ESCI 4.4 3.6 N/A 1.58 0.00250 0.794
+TR IEEE Transactions on Reliability Hybrid Open Access 0018-9529 1558-1721 SCIE 5.9 5.1 Q1 1.48 0.00503 0.992
+TRO IEEE Transactions on Robotics Hybrid Open Access 1552-3098 1941-0468 SCIE 7.8 10.2 Q1 1.79 0.01674 2.583
+TSM IEEE Transactions on Semiconductor Manufacturing Hybrid Open Access 0894-6507 1558-2345 SCIE 2.7 3.2 Q2 0.57 0.00175 0.563
+TSC IEEE Transactions on Services Computing Hybrid Open Access 1939-1374 1939-1374 SCIE 8.1 7.6 Q1 2.96 0.00567 1.420
+TSIPN IEEE Transactions on Signal and Information Processing over Networks Hybrid Open Access 2373-776X 2373-776X SCIE 3.2 3.6 Q2 0.80 0.00304 1.228
+TSPI IEEE Transactions on Signal and Power Integrity Hybrid Open Access N/A 2768-1866 N/A N/A N/A N/A N/A N/A N/A
+TSP IEEE Transactions on Signal Processing Hybrid Open Access 1053-587X 1941-0476 SCIE 5.4 6.0 Q1 1.29 0.03954 1.945
+TSG IEEE Transactions on Smart Grid Hybrid Open Access 1949-3053 1949-3061 SCIE 9.6 10.4 Q1 2.52 0.05873 2.675
+TSE IEEE Transactions on Software Engineering Hybrid Open Access 0098-5589 1939-3520 SCIE 7.4 8.2 Q1 2.40 0.00550 1.482
+TSUSC IEEE Transactions on Sustainable Computing Hybrid Open Access 2377-3782 2377-3782 SCIE 3.9 4.8 Q2 1.47 0.00159 0.988
+TSTE IEEE Transactions on Sustainable Energy Hybrid Open Access 1949-3029 1949-3037 SCIE 8.8 8.7 Q1 1.69 0.02113 2.269
+TSMC IEEE Transactions on Systems, Man, and Cybernetics: Systems Hybrid Open Access 2168-2216 2168-2232 SCIE 8.7 9.5 Q1 2.18 0.04481 2.292
+TTS IEEE Transactions on Technology and Society Hybrid Open Access N/A 2637-6415 N/A N/A N/A N/A N/A N/A N/A
+TTHZ IEEE Transactions on Terahertz Science and Technology Hybrid Open Access 2156-342X 2156-3446 SCIE 3.2 3.4 Q2 0.96 0.00310 0.849
+TTE IEEE Transactions on Transportation Electrification Hybrid Open Access 2332-7782 2332-7782 SCIE 7.0 8.1 Q1 1.60 0.01101 1.878
+TUFFC IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control Hybrid Open Access 0885-3010 1525-8955 SCIE 3.6 3.5 Q1 1.05 0.00701 0.662
+TVT IEEE Transactions on Vehicular Technology Hybrid Open Access 0018-9545 1939-9359 SCIE 6.8 6.5 Q1 1.53 0.07652 1.522
+TVLSI IEEE Transactions on Very Large Scale Integration (VLSI) Systems Hybrid Open Access 1063-8210 1557-9999 SCIE 2.8 2.9 Q2 0.69 0.00772 0.651
+TVCG IEEE Transactions on Visualization and Computer Graphics Hybrid Open Access 1077-2626 1941-0506 SCIE 5.2 5.6 Q1 1.65 0.01548 1.210
+TWC IEEE Transactions on Wireless Communications Hybrid Open Access 1536-1276 1558-2248 SCIE 10.4 8.9 Q1 2.46 0.06179 2.519
+MVT IEEE Vehicular Technology Magazine Hybrid Open Access 1556-6072 1556-6080 SCIE 8.1 11.7 Q1 2.39 0.00587 3.189
+MWC IEEE Wireless Communications Magazine Hybrid Open Access 1536-1284 1558-0687 SCIE 12.9 12.6 Q1 3.01 0.02038 3.607
+LWC IEEE Wireless Communications Letters Hybrid Open Access 2162-2337 2162-2345 SCIE 6.3 5.7 Q1 1.49 0.02988 1.735
+JAS IEEE-CAA Journal of Automatica Sinica Hybrid Open Access 2329-9266 2329-9274 SCIE 11.8 9.5 Q1 1.86 0.01224 2.167
+TASL IEEE/ACM Transactions on Audio, Speech and Language Processing Hybrid Open Access 2329-9290 2329-9304 SCIE 5.4 5.4 Q1 1.54 0.00774 0.808
+TCBB IEEE/ACM Transactions on Computational Biology and Bioinformatics Hybrid Open Access 1545-5963 1557-9964 SCIE 4.5 4.0 Q1 1.83 0.00712 0.808
+TNET IEEE/ACM Transactions on Networking Hybrid Open Access 1063-6692 1558-2566 SCIE 3.7 4.0 Q2 0.87 0.00937 0.927
+JMEMS IEEE/ASME Journal of Microelectromechanical Systems Hybrid Open Access 1057-7157 1941-0158 SCIE 2.7 2.9 Q2 0.60 0.00345 0.534
+TMECH IEEE/ASME Transactions on Mechatronics Hybrid Open Access 1083-4435 1941-014X SCIE 6.4 7.1 Q1 1.39 0.01999 1.530
+MITP IT Professional Hybrid Open Access 1520-9202 1941-045X SCIE 2.6 3.4 Q2 0.54 0.00135 0.611
+JLT Journal of Lightwave Technology Hybrid Open Access 0733-8724 1558-2213 SCIE 4.7 4.6 Q1 1.27 0.03020 0.906
+JPROC Proceedings of the IEEE Hybrid Open Access 0018-9219 1558-2256 SCIE 20.6 18.9 Q1 4.47 0.02593 5.367
+MAES IEEE Aerospace and Electronic Systems Magazine No Open Access 0885-8985 1557-959X SCIE 3.6 2.8 Q1 0.96 0.00153 0.572
+MCAS IEEE Circuits and Systems Magazine No Open Access 1531-636X 1558-0830 SCIE 6.9 5.2 Q1 1.27 0.00083 1.332
+MCI IEEE Computational Intelligence Magazine No Open Access 1556-603X 1556-6048 SCIE 9.0 15.2 Q1 1.58 0.00350 3.785
+MCE IEEE Consumer Electronics Magazine No Open Access 2162-2248 2162-2256 SCIE 4.5 4.0 Q1 0.89 0.00201 0.645
+MCS IEEE Control Systems Magazine No Open Access 1066-033X 1941-000X SCIE 5.7 7.3 Q1 0.91 0.00228 2.444
+MDAT IEEE Design & Test No Open Access 2168-2356 2168-2364 SCIE 2 2.3 Q3 0.49 0.00119 0.560
+EM IEEE Electrification Magazine No Open Access 2325-5897 2325-5889 ESCI 3.4 3.8 N/A 0.76 0.00130 0.952
+MGRS IEEE Geoscience and Remote Sensing Magazine No Open Access 2473-2397 2168-6831 SCIE 14.6 19.7 Q1 2.48 0.00510 4.223
+MIE IEEE Industrial Electronics Magazine No Open Access 1932-4529 1941-0115 SCIE 6.3 8.6 Q1 1.62 0.00263 2.180
+MITS IEEE Intelligent Transportation Systems Magazine No Open Access 1939-1390 1941-1197 SCIE 3.6 4.8 Q2 1.03 0.00269 0.993
+TLA IEEE Latin America Transactions No Open Access 1548-0992 1548-0992 SCIE 1.3 1.0 Q4 0.25 0.00166 0.133
+IEEE Title List
+Publication 
+Acronym Publication Title Open Access Type ISSN eISSN Index Journal Impact Factor (JIF)* 5-Year Impact Factor* Quartile (JIF) JCI Eigenfactor Article Influence Score (AIS)
+MMM IEEE Microwave Magazine No Open Access 1527-3342 1557-9581 SCIE 3.6 3.8 Q2 0.88 0.00287 1.175
+MNANO IEEE Nanotechnology Magazine No Open Access 1932-4510 1942-7808 ESCI 1.6 2.1 N/A 0.25 0.00048 0.565
+STM IEEE Potentials No Open Access 0278-6648 1558-1772 N/A N/A N/A N/A N/A N/A N/A
+MPE IEEE Power and Energy Magazine No Open Access 1540-7977 1558-4216 SCIE 2.8 4.3 Q2 0.68 0.00220 1.253
+MPEL IEEE Power Electronics Magazine No Open Access 2329-9207 2329-9215 ESCI 2.3 3.5 N/A 0.68 0.00088 1.000
+MPUL IEEE Pulse No Open Access 2154-2287 2154-2317 SCIE 0.6 0.9 Q4 0.12 0.00028 0.153
+MSP IEEE Signal Processing Magazine No Open Access 1053-5888 1558-0792 SCIE 14.9 20.3 Q1 3.20 0.01564 6.226
+MSSC IEEE Solid-State Circuits Magazine No Open Access 1943-0582 1943-0590 N/A N/A N/A N/A N/A N/A N/A
+MSMC IEEE Systems, Man, and Cybernetics Magazine No Open Access 2380-1298 2333-942X ESCI 3.2 2.5 N/A 0.36 0.00027 0.352
+MTS IEEE Technology and Society Magazine No Open Access 0278-0097 1937-416X SCIE 2.2 2.4 Q3 0.34 0.00061 0.513
+MWIE IEEE Women in Engineering Magazine No Open Access 1942-065X 1942-0668 N/A N/A N/A N/A N/A N/A N/A
+*Data based on the 2022 Journal Citation Reports™ (JCR) study, released in June 2023
+All data is accurate as of 15/March/2024

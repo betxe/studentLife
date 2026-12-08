@@ -1,0 +1,39 @@
+Article Processing Charges (APCs) for Science Advances – How Authors Can Apply an 
+Affiliation Discount
+Introduction
+This document provides an overview for authors on how to apply an affiliation discount for Science 
+Advances, the gold open access journal of the American Association for the Advancement of 
+Science (AAAS). Please note that Science Advances only offers affiliation discounts on APCs to 
+authors affiliated with select institutions. For more information about Science Advances, see: 
+https://advances.sciencemag.org/. In case any author needs help on the APC if he or she does not see 
+$0.00 following the steps under Publication Charges, either them or their affiliated institution can 
+contact editor of Science Advances on email ScienceAdvancesStaff@aaas.org 
+How To Apply An Affiliation Discount
+During submission. When submitting a paper, the corresponding author(s) has the possibility of 
+viewing the Publication Charges (APC) before submitting.
+Below is a step-by-step guide from Submission
+1. The last step of Submission is the option to Validate. 
+Scroll down to the section: Publication Charges
+Click on View Publication Charges and follow next steps
+Select a License
+2. Select a License and click the “Next” button. Authors must select a publication license for their 
+manuscript. Science Advances offers both CC     BY-NC     and     CC     BY     licenses  . Authors should check 
+with their funding body to see if they are required to publish under a CC BY license.
+3. Select Institution. In the Apply Discounts box, search for the appropriate institution name in 
+the search box under “Check if your institution is eligible for a discount.”, which uses the 
+Ringgold Organization Name.
+a. Depending on the author profile in AAAS’s manuscript submission system (CTS), there 
+may already appear an institution in the affiliation discount field. The existing text may 
+simply be deleted and replaced with the correct institution name.
+b. In order for the affiliation discount to correctly apply, the author must select the 
+institution that has the agreement with AAAS that grants them access to journal 
+content, rather than their particular department or sub-body. Examples: the author 
+would need to select “University of Silesia” rather than “University of Silesia -
+Faculty of Science and Technology”; or "Polish Academy of Sciences" rather than 
+name of a specific PAS institute
+4. Apply Discount. Once the appropriate institution name has been located, click the blue 
+“Apply” button.
+5. Confirmation of institutional eligibility. If the institution is eligible for a discount, the 
+reduction in USD will appear instead of the “No discount” text.
+The process is now complete, and if the “Estimated Total due” is 0.00USD, the correct APC will be 
+applied!

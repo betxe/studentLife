@@ -1,0 +1,275 @@
+SPRINGER NATURE 
+Transformative Agreements
+ICM Consortium
+Author eligibility workflow
+2
+Introduction to Open 
+Access Publishing Services
+1
+3
+Open access publishing process
+Manuscript is 
+submitted
+Submitting author 
+provides e.g. 
+FundRef and ORCID
+information, article 
+category is assigned
+Peer reviewis 
+conducted in the 
+following
+Submission Editorial Acceptance
+OA agreement 
+specific eligibility 
+check: in-scope 
+journals, article types
+Corresponding 
+author identifies 
+themselves as 
+connected to a 
+member institution
+Identification
+Identified article is 
+sent to the member 
+institution's article
+approval service 
+accounts for final 
+verification of 
+eligibility
+Verification
+The author can now 
+complete the 
+remainder of the 
+production process 
+and the article is 
+published open access
+An OA funding note is 
+added 
+Publication
+After editorial 
+acceptance, the 
+corresponding 
+author is able to 
+identify themselves 
+as affiliated to a 
+member institution
+4
+Author journey after editorial acceptance 
+Once an article has been editorially accepted, authors will 
+be able to identify themselves as being affiliated with a 
+relevant institution
+If they are publishing in an eligible journal with an article 
+type that can be covered by an agreement, their 
+institution will confirm if they are eligible
+For hybrid journals, the author has the option to opt-out 
+of publishing open access
+In case of rejection, the author has the option to publish 
+open access with their own funding or publish traditionally 
+non-open access
+To find lists of eligible journals and article types, please 
+visit our Institutional Agreements website: 
+springernature.com/jp/librarians/open-research-for-
+librarians/sn-oa-agreements/poland-oa-agreement
+Springer Nature
+Article accepted in Hybrid 
+Journals
+Author provides identification 
+parameters
+Author identified as eligible
+Publish OA
+Open Access
+Affiliation
+confirmed
+Affiliation not 
+confirmed
+Article published  
+online
+5
+Author/article identification
+After article acceptance, the corresponding author receives an invitation to complete the 
+publication process for the article and the authors are able to identify themselves:
+Corresponding author/article identification parameters:
+1. Selected institution
+2. Email domain recognition
+3. IP recognition
+A hierarchy is applied to the identification parameters in the order above
+When completing the identification phase, the corresponding author will be prompted to 
+type in their institution and then select it from a dropdown list. The email domain and the IP 
+address will instead be picked up by the system automatically
+6
+Author/article identification
+An author identifies themselves by using the following identification parameters
+For example:
+1. Selected institution: University of Szczecin
+2. Email domain recognition: University of Vienna
+3. IP recognition: Cairo University
+→ ‘Selected institution’ is the strongest parameter. The author is identified as being 
+affiliated with the The Institute of Literary Research PAS
+7
+Author journey after 
+editorial acceptance
+2
+8
+Once the article is editorially 
+accepted, the corresponding 
+author receives an invitation 
+to complete the publishing 
+agreement
+Email invite to complete process
+
+9
+Select country
+The author is prompted 
+to select their country 
+from a dropdown list
+
+10
+OA information page
+Authors are given basic 
+information about 
+publishing their article 
+open access, including 
+the list Article Processing 
+Charge (APC) of the 
+journal
+If authors would like to 
+publish subscription 
+instead, this can be 
+selected later in the 
+process
+
+11
+Authors will be asked to 
+confirm the affiliation they 
+provided on submission for 
+eligibility
+If they have moved or it is 
+incorrect they can change 
+it - changing affiliation here 
+only affects identification 
+for open access 
+agreements, not the 
+affiliation listed on the 
+published article
+Confirm affiliation
+
+12
+OA information page
+Authors are asked to select 
+their institution from the 
+dropdown list - if they 
+cannot find their institution 
+it can be manually typed in 
+as well
+
+13
+Institutional 
+agreements
+If an author’s institution has 
+an agreement with Springer 
+Nature to cover the costs of 
+open access publishing, the 
+author will be given 
+information about the 
+agreement in case they are 
+eligible for coverage
+
+14
+Summary
+Authors will be shown a summary of 
+the information they have provided and 
+the agreements they selected, if any of 
+this is incorrect it can be changed at 
+this stage
+If the institution does not have an 
+agreement, or it has run out of funds, 
+the author will be informed here
+
+15
+Publishing model choice
+If an author does not have an 
+agreement available to cover 
+the costs of publication, they 
+will be given the option to 
+either publish subscription or 
+pay for open access using other 
+funds
+If they select open access, they 
+will have the opportunity to 
+provide billing details
+
+16
+OA pre-publishing declaration
+Authors will be informed 
+whether their APC will be 
+covered by an agreement - if 
+the APC is not covered then 
+the author will have to pay 
+using other means or publish 
+using a subscription model
+After this, the author will be 
+able to generate the 
+publishing agreement by 
+confirming whether they are 
+an employee of the US or UK 
+governments 
+
+17
+For OA articles, the 
+author needs to agree to 
+the publishing agreement 
+or Licence to Publish (LTP) 
+post article acceptance
+Author signs the LTP
+
+18
+Confirmation of completed license
+The author receives 
+confirmation that the 
+license is completed and 
+can download a copy of the 
+publishing agreement
+
+19
+Publication I
+After the author completes 
+their publication agreement 
+and coverage of the APC has 
+been agreed by the 
+institution or organisation, 
+the article will continue into 
+the final stages of publication 
+where the author can 
+complete their proofs
+Once the author is happy, 
+the article will be published 
+online under the relevant 
+open access license
+
+20
+After publication, the author will receive an 
+email containing information about the 
+respective OA license
+This email explains: 
+• General information about the article
+• The specific license in use (CC-BY or CC-BY-
+NC) 
+• How the author can share their article
+• Information on announcing and citing the 
+article
+• Extra services SN provides to authors
+The email also contains a link to the online 
+version of the published article and an PDF 
+copy
+Publication II
+
+21
+Support for authors
+Authors can find contact details for further support on:
+● Author helpdesk - support.springer.com
+● OA.Verification@springernature.com
+● springernature.com/gp/open-research/institutional-agreements
+
+THANK YOU
+22
+oa.verification@springernature.com
