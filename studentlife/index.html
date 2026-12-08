@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudentLife · PWr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="home">
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3M8 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 3c-3 3-3 8 0 9v9"/></symbol>
+  <symbol id="i-bldg" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c2 0 3 1 3 3v3h5l-1 8H7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="index.html" aria-label="StudentLife home">
+        <span class="logo">PWr</span><span class="brand-name">StudentLife</span>
+      </a>
+      <button class="lang" type="button" aria-label="Language: English">EN</button>
+    </div>
+    <nav class="side-nav" aria-label="Topics">
+      <a href="index.html" data-nav="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+      <a href="dormitory.html" data-nav="chat"><svg class="ic"><use href="#i-bldg"/></svg>Dormitory and housing</a>
+      <a href="documents.html" data-nav="documents"><svg class="ic"><use href="#i-doc"/></svg>Documents and procedures</a>
+      <a href="map.html" data-nav="map"><svg class="ic"><use href="#i-pin"/></svg>Campus map</a>
+      <a href="transport.html" data-nav="transport"><svg class="ic"><use href="#i-bus"/></svg>Transport</a>
+      <a href="food.html" data-nav="food"><svg class="ic"><use href="#i-food"/></svg>Food and shops</a>
+      <a href="services.html" data-nav="services"><svg class="ic"><use href="#i-cal"/></svg>Services and events</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- Screen 1: Home -->
+    <section id="home" class="view" aria-labelledby="home-title">
+      <h1 id="home-title">Hi, how can I help?</h1>
+      <p class="sub">Campus life, getting here, and where to stay.</p>
+
+      <div class="grid">
+        <a class="tile" href="documents.html"><svg class="ic"><use href="#i-doc"/></svg><span>Documents and procedures</span></a>
+        <a class="tile" href="map.html"><svg class="ic"><use href="#i-pin"/></svg><span>Campus map</span></a>
+        <a class="tile" href="transport.html"><svg class="ic"><use href="#i-bus"/></svg><span>Transport</span></a>
+        <a class="tile" href="dormitory.html"><svg class="ic"><use href="#i-home"/></svg><span>Dormitory and housing</span></a>
+        <a class="tile" href="food.html"><svg class="ic"><use href="#i-food"/></svg><span>Food and shops</span></a>
+        <a class="tile" href="services.html"><svg class="ic"><use href="#i-bldg"/></svg><span>Services and events</span></a>
+      </div>
+
+      <h2 class="label">Try asking</h2>
+      <div class="try">
+        <a class="try-item" href="transport.html">How do I get to campus by tram?</a>
+        <a class="try-item" href="dormitory.html">How do I apply for a dormitory?</a>
+      </div>
+
+      <form class="ask" data-ask="home">
+        <input type="text" aria-label="Ask about student life" placeholder="Ask about student life" autocomplete="off">
+        <button class="send" type="submit" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
